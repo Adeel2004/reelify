@@ -1,4 +1,5 @@
 QT       += core gui
+QT       += multimedia widgets multimediawidgets
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -10,10 +11,14 @@ CONFIG += c++11
 
 SOURCES += \
     main.cpp \
-    main_window.cpp
+    main_window.cpp \
+    page1.cpp \
+    page2.cpp
 
 HEADERS += \
-    main_window.h
+    main_window.h \
+    page1.h \
+    page2.h
 
 FORMS += \
     main_window.ui

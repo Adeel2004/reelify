@@ -4,14 +4,46 @@
 #include "QLabel"
 #include "QScrollArea"
 #include "QVBoxLayout"
+#include "QPushButton"
+#include "QStackedLayout"
+#include "QStackedWidget"
+#include "page1.h"
+#include "page2.h"
 
 
 main_window::main_window(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::main_window)
+    : QMainWindow(parent),
+    ui(new Ui::main_window)
 {
     ui->setupUi(this);
-    //scrollview so all items fit in window
+
+    // Central Widget for page to use
+    QWidget *centralWidget = new QWidget(this);
+    setCentralWidget(centralWidget);
+
+    // Stacked widget allows for us to switch between pages
+    QStackedWidget *stackedWidget = new QStackedWidget(centralWidget);
+
+    // Create two pages from external files
+    Page1 *page1 = new Page1(this);
+    Page2 *page2 = new Page2(this);
+
+    // Add pages to stacked widget
+    stackedWidget->addWidget(page1);
+    stackedWidget->addWidget(page2);
+
+    // Connect signal to switch pages
+    connect(page1, &Page1::goToPage2, [=]() {
+        stackedWidget->setCurrentIndex(1); // Show Page 2
+    });
+
+    connect(page2, &Page2::goToPage1, [=]() {
+        stackedWidget->setCurrentIndex(0); // Show Page 1
+    });
+
+    // Layout for central widget
+    QVBoxLayout *mainLayout = new QVBoxLayout(centralWidget);
+    mainLayout->addWidget(stackedWidget);
 }
 
 main_window::~main_window()
