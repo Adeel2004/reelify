@@ -27,7 +27,7 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
         //QUrl videoUrl = QUrl::fromLocalFile("/home/dev/uni/User_interfaces/Group-42-UI-Project/group-app/videos/c.mp4");
         //QUrl videoUrl = QUrl::fromLocalFile("videos/c.mp4");
         //QUrl* videoUrl = new QUrl(QUrl::fromLocalFile("videos/c.mp4"));
-        QUrl videoUrl = QUrl::fromLocalFile("/home/dev/uni/User_interfaces/Group-42-UI-Project/group-app/videos/c.mp4");
+        QUrl videoUrl = QUrl::fromLocalFile("/home/olly/Documents/Leeds/User Interfaces/group-coursework/cwk3/videos/c.mp4");
         mediaPlayer->setMedia(QMediaContent(videoUrl));
 
         // Set video output
