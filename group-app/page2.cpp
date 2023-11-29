@@ -23,7 +23,7 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
         QVideoWidget *videoWidget = new QVideoWidget(this);
         QMediaPlayer *mediaPlayer = new QMediaPlayer(this);
 
-        QUrl videoUrl = QUrl::fromLocalFile("/home/evanmadurai/dev/uni/User_interfaces/Group-42-UI-Project/group-app/videos/c.mp4");
+        QUrl videoUrl = QUrl::fromLocalFile("/home/olly/Documents/Leeds/User Interfaces/group-coursework/cwk3/videos/c.mp4");
         mediaPlayer->setMedia(QMediaContent(videoUrl));
 
         mediaPlayer->setVideoOutput(videoWidget);
