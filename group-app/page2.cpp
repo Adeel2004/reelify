@@ -18,7 +18,7 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
     QVBoxLayout *scrollLayout = new QVBoxLayout(scrollWidget);
 
     // Add buttons to the scroll layout
-    for (int i = 0; i < 15; i++)
+    for (int i = 0; i < 5; i++)
     {
         QVideoWidget *videoWidget = new QVideoWidget(this);
         QMediaPlayer *mediaPlayer = new QMediaPlayer(this);
