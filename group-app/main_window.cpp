@@ -7,8 +7,8 @@
 #include "QPushButton"
 #include "QStackedLayout"
 #include "QStackedWidget"
-#include "page1.h"
-#include "page2.h"
+#include "login.h"
+#include "homepage.h"
 
 
 main_window::main_window(QWidget *parent)

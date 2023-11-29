@@ -1,6 +1,6 @@
 // page1.h
-#ifndef PAGE1_H
-#define PAGE1_H
+#ifndef LOGIN_H
+#define LOGIN_H
 
 #include <QWidget>
 #include <QPushButton>
@@ -24,4 +24,4 @@ private:
     void handleLoginButtonClicked();
 };
 
-#endif // PAGE1_H
+#endif // LOGIN_H

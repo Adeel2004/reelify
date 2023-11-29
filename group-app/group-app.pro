@@ -10,15 +10,15 @@ CONFIG += c++11
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    homepage.cpp \
+    login.cpp \
     main.cpp \
-    main_window.cpp \
-    page1.cpp \
-    page2.cpp
+    main_window.cpp
 
 HEADERS += \
-    main_window.h \
-    page1.h \
-    page2.h
+    homepage.h \
+    login.h \
+    main_window.h
 
 FORMS += \
     main_window.ui

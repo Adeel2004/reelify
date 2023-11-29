@@ -1,5 +1,5 @@
 // page1.cpp
-#include "page1.h"
+#include "login.h"
 #include "qlineedit.h"
 #include "QSpacerItem"
 

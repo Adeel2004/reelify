@@ -1,6 +1,6 @@
 // page2.h
-#ifndef PAGE2_H
-#define PAGE2_H
+#ifndef HOMEPAGE_H
+#define HOMEPAGE_H
 
 #include <QWidget>
 #include <QPushButton>
@@ -20,4 +20,4 @@ private:
     QPushButton *buttonPage2;
 };
 
-#endif // PAGE2_H
+#endif // HOMEPAGE_H

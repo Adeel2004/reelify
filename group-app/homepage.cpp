@@ -1,5 +1,5 @@
 // page2.cpp
-#include "page2.h"
+#include "homepage.h"
 #include <QPushButton>
 #include <QScrollArea>
 #include <QMediaPlayer>
@@ -7,10 +7,12 @@
 #include <QUrl>
 #include <QSize>
 #include <QMediaMetaData>
+#include <QLabel>
 
 Page2::Page2(QWidget *parent) : QWidget(parent)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
+    QHBoxLayout *menubar = new QHBoxLayout(this);
 
     // Create a scroll area
     QScrollArea *scrollArea = new QScrollArea(this);
@@ -20,13 +22,24 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
     // Add buttons to the scroll layout
     for (int i = 0; i < 5; i++)
     {
+        QHBoxLayout *h = new QHBoxLayout;
+        QLabel *user = new QLabel(this);
+        QLabel *time = new QLabel(this);
         QVideoWidget *videoWidget = new QVideoWidget(this);
         QMediaPlayer *mediaPlayer = new QMediaPlayer(this);
+
+        user->setText("username");
+        user->setStyleSheet("QLabel{color:white;}");
+
+        time->setText("00:00.00");
+        time->setStyleSheet("QLabel{color: white;}");
 
         QUrl videoUrl = QUrl::fromLocalFile("/home/olly/Documents/Leeds/User Interfaces/group-coursework/cwk3/videos/c.mp4");
         mediaPlayer->setMedia(QMediaContent(videoUrl));
 
         mediaPlayer->setVideoOutput(videoWidget);
+
+        videoWidget->setMinimumSize(370,200);
 
         //int videoWidgetWidth = parent->width();
         //int videoWidgetHeight = videoWidget->size().height();
@@ -35,11 +48,37 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
         //videoWidget->setFixedWidth(scrollArea->width());
 
         // Add video widget to scroll layout
+        user->setAlignment(Qt::AlignHCenter);
+        time->setAlignment(Qt::AlignHCenter);
+
+        h->addStretch();
+
+        h->addWidget(user);
+        h->addWidget(time);
+
+        h->addStretch();
+
+        scrollLayout->addLayout(h);
         scrollLayout->addWidget(videoWidget);
 
         // Play the video
         mediaPlayer->play();
     }
+
+    QPushButton *feed = new QPushButton(this);
+    feed->setText("Feed");
+    QPushButton *cam = new QPushButton(this);
+    cam->setText("Cam");
+    QPushButton *personalfeed = new QPushButton(this);
+    personalfeed->setText("Personal Feed");
+    QPushButton *settings = new QPushButton(this);
+    settings->setText("Settings");
+
+    menubar->addWidget(feed);
+    menubar->addWidget(cam);
+    menubar->addWidget(personalfeed);
+    menubar->addWidget(settings);
+
 
     // Set the scroll widget as the widget for the scroll area
     scrollArea->setWidget(scrollWidget);
@@ -47,4 +86,6 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
 
     // Add the scroll area to the main layout
     layout->addWidget(scrollArea);
+
+    layout->addLayout(menubar);
 }
