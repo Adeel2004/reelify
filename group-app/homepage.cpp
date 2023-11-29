@@ -29,10 +29,12 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
         QMediaPlayer *mediaPlayer = new QMediaPlayer(this);
 
         user->setText("username");
-        user->setStyleSheet("QLabel{color:white;}");
+        user->setStyleSheet("QLabel { color : rgb(9, 12, 10);} ");
 
         time->setText("00:00.00");
-        time->setStyleSheet("QLabel{color: white;}");
+        time->setStyleSheet("QLabel{ color: rgb(9, 12, 10); }");
+
+        videoWidget->setStyleSheet("QVideoWidget { border-radius: 7px; }");
 
         QUrl videoUrl = QUrl::fromLocalFile("/home/olly/Documents/Leeds/User Interfaces/group-coursework/cwk3/videos/c.mp4");
         mediaPlayer->setMedia(QMediaContent(videoUrl));
@@ -74,11 +76,15 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
     QPushButton *settings = new QPushButton(this);
     settings->setText("Settings");
 
+    feed->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
+    cam->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
+    personalfeed->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
+    settings->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
+
     menubar->addWidget(feed);
     menubar->addWidget(cam);
     menubar->addWidget(personalfeed);
     menubar->addWidget(settings);
-
 
     // Set the scroll widget as the widget for the scroll area
     scrollArea->setWidget(scrollWidget);

@@ -17,17 +17,11 @@ main_window::main_window(QWidget *parent)
 {
     ui->setupUi(this);
 
-
     // Central Widget for page to use
     QWidget *centralWidget = new QWidget(this);
     centralWidget->setAutoFillBackground(true);
-    centralWidget->setStyleSheet("QWidget { background-color :black;}");
+    centralWidget->setStyleSheet("QWidget { background-color : rgb(226, 233, 227);}");
     setCentralWidget(centralWidget);
-
-    QPalette pal;
-
-    pal.setColor(QPalette::Window, Qt::white);
-    pal.setColor(QPalette::WindowText, Qt::blue);
 
     // Stacked widget allows for us to switch between pages
     QStackedWidget *stackedWidget = new QStackedWidget(centralWidget);

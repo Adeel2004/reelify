@@ -4,7 +4,7 @@
 #include "QSpacerItem"
 
 Page1::Page1(QWidget *parent) : QWidget(parent)
-{
+{   
     // Create main layout
     QVBoxLayout *layout = new QVBoxLayout(this);
     QHBoxLayout *userlayout = new QHBoxLayout(this);
@@ -23,7 +23,7 @@ Page1::Page1(QWidget *parent) : QWidget(parent)
     loginuser = new QLineEdit(this);
     loginuser->setPlaceholderText("Username");
     loginuser->setAutoFillBackground(true);
-    loginuser->setStyleSheet("QLineEdit { background-color :white; color :black;}");
+    loginuser->setStyleSheet("QLineEdit { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color : rgb(9, 12, 10);}");
     loginuser->setMaximumWidth(250);
     userlayout->addWidget(loginuser);
 
@@ -33,7 +33,7 @@ Page1::Page1(QWidget *parent) : QWidget(parent)
     // Hide password while typing
     loginpassword->setEchoMode(QLineEdit::Password);
     loginpassword->setAutoFillBackground(true);
-    loginpassword->setStyleSheet("QLineEdit { background-color :white; color :black;}");
+    loginpassword->setStyleSheet("QLineEdit { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
     loginpassword->setMaximumWidth(250);
     passlayout->addWidget(loginpassword);
 
@@ -41,7 +41,7 @@ Page1::Page1(QWidget *parent) : QWidget(parent)
     // Doesn't work with keyboard controls :(
     loginbtn = new QPushButton("Login", this);
     loginbtn->setAutoFillBackground(true);
-    loginbtn->setStyleSheet("QPushButton { background-color :white; color :black;}");
+    loginbtn->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
     loginbtn->setMaximumWidth(250);
     buttonlayout->addWidget(loginbtn);
 
