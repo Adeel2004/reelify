@@ -60,12 +60,12 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     layout->addStretch();
 
     // Connect login button to handleLoginButtonClicked() function
-    connect(loginbtn, &QPushButton::clicked, this, &Page1::handleLoginButtonClicked);
+    connect(loginbtn, &QPushButton::clicked, this, &LoginPage::handleLoginButtonClicked);
 }
 
 // onClick login button
 // Hard coded username and password for demo
-void Page1::handleLoginButtonClicked()
+void LoginPage::handleLoginButtonClicked()
 {
     if(this->loginuser->text() == "42")
     {

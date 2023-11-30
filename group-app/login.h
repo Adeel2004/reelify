@@ -12,7 +12,7 @@ class LoginPage : public QWidget
     Q_OBJECT
 
 public:
-    explicit Page1(QWidget *parent = nullptr);
+    explicit LoginPage(QWidget *parent = nullptr);
 
 signals:
     void goToPage2();

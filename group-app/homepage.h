@@ -11,7 +11,7 @@ class HomePage : public QWidget
     Q_OBJECT
 
 public:
-    explicit Page2(QWidget *parent = nullptr);
+    explicit HomePage(QWidget *parent = nullptr);
 
 signals:
     void goToPage1();

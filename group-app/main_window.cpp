@@ -27,19 +27,19 @@ main_window::main_window(QWidget *parent)
     QStackedWidget *stackedWidget = new QStackedWidget(centralWidget);
 
     // Create two pages from external files
-    Page1 *loginPage = new LoginPage(this);
-    Page2 *homePage = new HomePage(this);
+    LoginPage *loginPage = new LoginPage(this);
+    HomePage *homePage = new HomePage(this);
 
     // Add pages to stacked widget
     stackedWidget->addWidget(loginPage);
     stackedWidget->addWidget(homePage);
 
     // Connect signal to switch pages
-    connect(loginPage, &loginPage::goToPage2, [=]() {
+    connect(loginPage, &LoginPage::goToPage2, [=]() {
         stackedWidget->setCurrentIndex(1); // Show Page 2
     });
 
-    connect(homePage, &homePage::goToPage1, [=]() {
+    connect(homePage, &HomePage::goToPage1, [=]() {
         stackedWidget->setCurrentIndex(0); // Show Page 1
     });
 
