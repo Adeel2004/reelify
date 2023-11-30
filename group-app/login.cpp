@@ -2,14 +2,26 @@
 #include "login.h"
 #include "qlineedit.h"
 #include "QSpacerItem"
+#include "QLabel"
 
 Page1::Page1(QWidget *parent) : QWidget(parent)
 {   
     // Create main layout
     QVBoxLayout *layout = new QVBoxLayout(this);
+    QHBoxLayout *titlelayout = new QHBoxLayout(this);
     QHBoxLayout *userlayout = new QHBoxLayout(this);
     QHBoxLayout *passlayout = new QHBoxLayout(this);
     QHBoxLayout *buttonlayout = new QHBoxLayout(this);
+
+    QLabel *title = new QLabel(this);
+    title->setText("Title");
+    title->setStyleSheet("QLabel { color :rgb(9, 12, 10); font-size: 32px; font-family: JetBrains Mono; font-weight: bold; }");
+
+    titlelayout->addStretch();
+    titlelayout->addWidget(title);
+    titlelayout->addStretch();
+
+    layout->addLayout(titlelayout);
 
     // Set spacing for login menu
     layout->setSpacing(7);
