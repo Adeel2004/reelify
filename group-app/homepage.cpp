@@ -1,5 +1,6 @@
 // page2.cpp
 #include "homepage.h"
+#include "qglobal.h"
 #include <QPushButton>
 #include <QScrollArea>
 #include <QMediaPlayer>
@@ -9,19 +10,40 @@
 #include <QMediaMetaData>
 #include <QLabel>
 #include <QDir>
-#include <QDirIterator>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
 
 HomePage::HomePage(QWidget *parent) : QWidget(parent)
 {
     int buttonMinSize = 80;
 
     QDir dir = QDir::currentPath();
-    dir.cdUp();
-    dir.cd("group-app/videos/");
+    QDir vidDir = dir;
+    QDir metaDir = dir;
+
+    vidDir.cdUp();
+    vidDir.cd("group-app/videos/");
+
+    metaDir.cdUp();
+    metaDir.cd("group-app/meta/");
 
     QStringList files;
+    QByteArray metadata;
+    QFile file;
+    QJsonParseError err;
 
-    foreach( const QFileInfo& entry, dir.entryInfoList( QStringList() << "*.mp4", QDir::Files | QDir::Hidden | QDir::NoSymLinks ) ) {
+    file.setFileName(metaDir.path() + "/meta.json");
+    file.open(QIODevice::ReadOnly | QIODevice::Text);
+    metadata = file.readAll();
+    file.close();
+
+    QJsonDocument metadoc = QJsonDocument::fromJson(metadata, &err);
+    QJsonObject metaobj = metadoc.object();
+
+    QJsonArray array = metaobj["files"].toArray();
+
+    foreach( const QFileInfo& entry, vidDir.entryInfoList( QStringList() << "*.wmv", QDir::Files | QDir::NoSymLinks ) ) {
         files.append(entry.absoluteFilePath());
     }
 
@@ -43,13 +65,18 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
         QVideoWidget *videoWidget = new QVideoWidget(this);
         QMediaPlayer *mediaPlayer = new QMediaPlayer(this);
 
-        user->setText("username");
+        user->setText("user: error");
+        time->setText("time: error");
+
+        for (auto v : array) {
+            if( files[i].contains(v.toObject()["video"].toString()) ){
+                user->setText(v.toObject()["user"].toString());
+                time->setText(v.toObject()["time"].toString());
+            }
+        }
+
         user->setStyleSheet("QLabel { color : rgb(9, 12, 10);} ");
-
-        time->setText("00:00.00");
         time->setStyleSheet("QLabel{ color: rgb(9, 12, 10); }");
-
-        videoWidget->setStyleSheet("QVideoWidget { border-radius: 7px; }");
 
         QUrl videoUrl = QUrl::fromLocalFile(files[i]);
         mediaPlayer->setMedia(QMediaContent(videoUrl));
