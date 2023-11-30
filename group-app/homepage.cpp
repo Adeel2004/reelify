@@ -9,6 +9,7 @@
 #include <QMediaMetaData>
 #include <QLabel>
 #include <QDir>
+#include <QDirIterator>
 
 HomePage::HomePage(QWidget *parent) : QWidget(parent)
 {
@@ -16,7 +17,13 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
 
     QDir dir = QDir::currentPath();
     dir.cdUp();
-    dir.cd("group-app/videos");
+    dir.cd("group-app/videos/");
+
+    QStringList files;
+
+    foreach( const QFileInfo& entry, dir.entryInfoList( QStringList() << "*.mp4", QDir::Files | QDir::Hidden | QDir::NoSymLinks ) ) {
+        files.append(entry.absoluteFilePath());
+    }
 
     QVBoxLayout *layout = new QVBoxLayout(this);
     QHBoxLayout *titlebar = new QHBoxLayout(this);
@@ -28,7 +35,7 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
     QVBoxLayout *scrollLayout = new QVBoxLayout(scrollWidget);
 
     // Add buttons to the scroll layout
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < files.length(); i++)
     {
         QHBoxLayout *h = new QHBoxLayout(this);
         QLabel *user = new QLabel(this);
@@ -44,7 +51,7 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
 
         videoWidget->setStyleSheet("QVideoWidget { border-radius: 7px; }");
 
-        QUrl videoUrl = QUrl::fromLocalFile(dir.path() + "/c.mp4");
+        QUrl videoUrl = QUrl::fromLocalFile(files[i]);
         mediaPlayer->setMedia(QMediaContent(videoUrl));
 
         mediaPlayer->setVideoOutput(videoWidget);
