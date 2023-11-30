@@ -7,7 +7,7 @@
 #include <QVBoxLayout>
 #include <QLineEdit>
 
-class Page1 : public QWidget
+class LoginPage : public QWidget
 {
     Q_OBJECT
 

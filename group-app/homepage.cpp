@@ -9,7 +9,7 @@
 #include <QMediaMetaData>
 #include <QLabel>
 
-Page2::Page2(QWidget *parent) : QWidget(parent)
+HomePage::HomePage(QWidget *parent) : QWidget(parent)
 {
     int buttonMinSize = 80;
 
@@ -105,7 +105,6 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
     menubar->addWidget(cam);
     menubar->addWidget(personalfeed);
     menubar->addWidget(settings);
-
 
     // Set the scroll widget as the widget for the scroll area
     scrollArea->setWidget(scrollWidget);

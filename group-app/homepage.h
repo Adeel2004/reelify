@@ -6,7 +6,7 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
-class Page2 : public QWidget
+class HomePage : public QWidget
 {
     Q_OBJECT
 

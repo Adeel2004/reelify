@@ -4,7 +4,7 @@
 #include "QSpacerItem"
 #include "QLabel"
 
-Page1::Page1(QWidget *parent) : QWidget(parent)
+LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
 {   
     // Create main layout
     QVBoxLayout *layout = new QVBoxLayout(this);
