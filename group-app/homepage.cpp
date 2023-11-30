@@ -11,7 +11,10 @@
 
 Page2::Page2(QWidget *parent) : QWidget(parent)
 {
+    int buttonMinSize = 80;
+
     QVBoxLayout *layout = new QVBoxLayout(this);
+    QHBoxLayout *titlebar = new QHBoxLayout(this);
     QHBoxLayout *menubar = new QHBoxLayout(this);
 
     // Create a scroll area
@@ -22,7 +25,7 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
     // Add buttons to the scroll layout
     for (int i = 0; i < 5; i++)
     {
-        QHBoxLayout *h = new QHBoxLayout;
+        QHBoxLayout *h = new QHBoxLayout(this);
         QLabel *user = new QLabel(this);
         QLabel *time = new QLabel(this);
         QVideoWidget *videoWidget = new QVideoWidget(this);
@@ -70,7 +73,7 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
     QPushButton *feed = new QPushButton(this);
     feed->setText("Feed");
     QPushButton *cam = new QPushButton(this);
-    cam->setText("Cam");
+    cam->setText("Camera");
     QPushButton *personalfeed = new QPushButton(this);
     personalfeed->setText("Personal Feed");
     QPushButton *settings = new QPushButton(this);
@@ -81,16 +84,36 @@ Page2::Page2(QWidget *parent) : QWidget(parent)
     personalfeed->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
     settings->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
 
+    QLabel *title = new QLabel(this);
+    title->setText("Title");
+    title->setStyleSheet("QLabel { color :rgb(9, 12, 10); font-size: 32px; font-family: JetBrains Mono; font-weight: bold; }");
+
+    titlebar->addStretch();
+    titlebar->addWidget(title);
+    titlebar->addStretch();
+
+    feed->setMinimumHeight(buttonMinSize);
+    cam->setMinimumHeight(buttonMinSize);
+    personalfeed->setMinimumHeight(buttonMinSize);
+    settings->setMinimumHeight(buttonMinSize);
+    feed->setMaximumWidth(feed->height());
+    cam->setMaximumWidth(cam->height());
+    personalfeed->setMaximumWidth(cam->height());
+    settings->setMaximumWidth(settings->height());
+
     menubar->addWidget(feed);
     menubar->addWidget(cam);
     menubar->addWidget(personalfeed);
     menubar->addWidget(settings);
+
 
     // Set the scroll widget as the widget for the scroll area
     scrollArea->setWidget(scrollWidget);
     scrollArea->setWidgetResizable(true);
 
     // Add the scroll area to the main layout
+    layout->addLayout(titlebar);
+
     layout->addWidget(scrollArea);
 
     layout->addLayout(menubar);
