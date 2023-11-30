@@ -8,10 +8,15 @@
 #include <QSize>
 #include <QMediaMetaData>
 #include <QLabel>
+#include <QDir>
 
 HomePage::HomePage(QWidget *parent) : QWidget(parent)
 {
     int buttonMinSize = 80;
+
+    QDir dir = QDir::currentPath();
+    dir.cdUp();
+    dir.cd("group-app/videos");
 
     QVBoxLayout *layout = new QVBoxLayout(this);
     QHBoxLayout *titlebar = new QHBoxLayout(this);
@@ -39,7 +44,7 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
 
         videoWidget->setStyleSheet("QVideoWidget { border-radius: 7px; }");
 
-        QUrl videoUrl = QUrl::fromLocalFile("/home/olly/Documents/Leeds/User Interfaces/group-coursework/cwk3/videos/c.mp4");
+        QUrl videoUrl = QUrl::fromLocalFile(dir.path() + "/c.mp4");
         mediaPlayer->setMedia(QMediaContent(videoUrl));
 
         mediaPlayer->setVideoOutput(videoWidget);
