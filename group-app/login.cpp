@@ -1,11 +1,17 @@
-// page1.cpp
+// login.cpp
 #include "login.h"
 #include "qlineedit.h"
 #include "QSpacerItem"
 #include "QLabel"
+#include <QDir>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QJsonValue>
+#include <QMessageBox>
 
 LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
-{   
+{
     // Create main layout
     QVBoxLayout *layout = new QVBoxLayout(this);
     QHBoxLayout *titlelayout = new QHBoxLayout(this);
@@ -63,15 +69,53 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     connect(loginbtn, &QPushButton::clicked, this, &LoginPage::handleLoginButtonClicked);
 }
 
+QJsonValue checkLogin(QString user, QString pass){
+    QDir dir = QDir::currentPath();
+    QDir dataDir = dir;
+
+    dataDir.cdUp();
+    dataDir.cd("group-app/data/");
+
+    QStringList files;
+    QByteArray metadata;
+    QFile file;
+    QJsonParseError err;
+
+    file.setFileName(dataDir.path() + "/user.json");
+    file.open(QIODevice::ReadOnly | QIODevice::Text);
+    metadata = file.readAll();
+    file.close();
+
+    QJsonDocument datadoc = QJsonDocument::fromJson(metadata, &err);
+    QJsonObject dataobj = datadoc.object();
+
+    QJsonArray array = dataobj["users"].toArray();
+
+
+    for (auto v : array) {
+        if( v.toObject()["user"].toString() == user && v.toObject()["pass"].toString() == pass ){
+            return v.toObject()["user"];
+        }
+    }
+
+    QJsonValue r = "";
+    return r;
+}
+
 // onClick login button
 // Hard coded username and password for demo
 void LoginPage::handleLoginButtonClicked()
 {
-    if(this->loginuser->text() == "42")
-    {
-        if(this->loginpassword->text() == "root")
-        {
-            goToPage2();
-        }
+    QJsonValue empty = "";
+    if (checkLogin(this->loginuser->text(), this->loginpassword->text()) != empty){
+        goToPage2();
     }
+
+    //if(this->loginuser->text() == "42")
+    //{
+    //    if(this->loginpassword->text() == "root")
+    //    {
+    //       goToPage2();
+    //    }
+    //}
 }

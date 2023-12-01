@@ -1,4 +1,4 @@
-// page1.h
+// login.h
 #ifndef LOGIN_H
 #define LOGIN_H
 
@@ -6,6 +6,8 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QLineEdit>
+#include <QString>
+#include <QJsonValue>
 
 class LoginPage : public QWidget
 {

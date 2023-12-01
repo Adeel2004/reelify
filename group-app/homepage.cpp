@@ -26,7 +26,7 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
     vidDir.cd("group-app/videos/");
 
     metaDir.cdUp();
-    metaDir.cd("group-app/meta/");
+    metaDir.cd("group-app/data/");
 
     QStringList files;
     QByteArray metadata;
