@@ -21,9 +21,11 @@ signals:
 
 private:
     QPushButton *loginbtn;
+    QPushButton *registerbtn;
     QLineEdit *loginuser;
     QLineEdit *loginpassword;
     void handleLoginButtonClicked();
+    void handleRegisterButtonClicked();
 };
 
 #endif // LOGIN_H

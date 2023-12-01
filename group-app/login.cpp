@@ -9,6 +9,7 @@
 #include <QJsonArray>
 #include <QJsonValue>
 #include <QMessageBox>
+#include <QPair>
 
 LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
 {
@@ -63,13 +64,24 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     loginbtn->setMaximumWidth(250);
     buttonlayout->addWidget(loginbtn);
 
+    // Button to register
+    // Doesn't work with keyboard controls :(
+    registerbtn = new QPushButton("Register", this);
+    registerbtn->setAutoFillBackground(true);
+    registerbtn->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
+    registerbtn->setMaximumWidth(250);
+    buttonlayout->addWidget(registerbtn);
+
     layout->addStretch();
 
     // Connect login button to handleLoginButtonClicked() function
     connect(loginbtn, &QPushButton::clicked, this, &LoginPage::handleLoginButtonClicked);
+
+    // Connect register button to handleRegisterButtonClicked() function
+    connect(registerbtn, &QPushButton::clicked, this, &LoginPage::handleRegisterButtonClicked);
 }
 
-QJsonValue checkLogin(QString user, QString pass){
+int registerUser(QString user, QString pass){
     QDir dir = QDir::currentPath();
     QDir dataDir = dir;
 
@@ -91,24 +103,97 @@ QJsonValue checkLogin(QString user, QString pass){
 
     QJsonArray array = dataobj["users"].toArray();
 
-
     for (auto v : array) {
-        if( v.toObject()["user"].toString() == user && v.toObject()["pass"].toString() == pass ){
-            return v.toObject()["user"];
+        if( v.toObject()["user"].toString() == user ){
+            return 0;
         }
     }
 
-    QJsonValue r = "";
-    return r;
+    QJsonArray newArr = dataobj["users"].toArray();
+
+    QJsonObject newAccount = QJsonObject();
+    newAccount.insert(QString("user"), QJsonValue(user));
+    newAccount.insert(QString("pass"), QJsonValue(pass));
+
+
+    qDebug() << newArr;
+    qDebug() << newAccount;
+
+    newArr.push_back(newAccount);
+
+    QJsonObject newDoc = QJsonObject({
+        qMakePair(QString("users"), newArr)
+    });
+
+    QJsonDocument dataDocNew;
+    dataDocNew.setObject(newDoc);
+    QByteArray bytes = dataDocNew.toJson( QJsonDocument::Indented );
+
+    if (file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)){
+        QTextStream str( &file );
+        str.setCodec( "utf-8" );
+        qDebug() << bytes;
+        str << bytes;
+        file.close();
+    } else {
+        return 0;
+    }
+
+    return 1;
+}
+
+int checkLogin(QString user, QString pass){
+    QDir dir = QDir::currentPath();
+    QDir dataDir = dir;
+
+    dataDir.cdUp();
+    dataDir.cd("group-app/data/");
+
+    QStringList files;
+    QByteArray metadata;
+    QFile file;
+    QJsonParseError err;
+
+    file.setFileName(dataDir.path() + "/user.json");
+    file.open(QIODevice::ReadOnly | QIODevice::Text);
+    metadata = file.readAll();
+    file.close();
+
+    QJsonDocument datadoc = QJsonDocument::fromJson(metadata, &err);
+    QJsonObject dataobj = datadoc.object();
+
+    QJsonArray array = dataobj["users"].toArray();
+
+    for (auto v : array) {
+        if( v.toObject()["user"].toString() == user && v.toObject()["pass"].toString() == pass ){
+            return 1;
+        }
+    }
+
+    return 0;
 }
 
 // onClick login button
-// Hard coded username and password for demo
 void LoginPage::handleLoginButtonClicked()
 {
-    QJsonValue empty = "";
-    if (checkLogin(this->loginuser->text(), this->loginpassword->text()) != empty){
+    if (checkLogin(this->loginuser->text(), this->loginpassword->text()) == 1){
         goToPage2();
+    }
+
+    //if(this->loginuser->text() == "42")
+    //{
+    //    if(this->loginpassword->text() == "root")
+    //    {
+    //       goToPage2();
+    //    }
+    //}
+}
+
+// onClick register button
+void LoginPage::handleRegisterButtonClicked()
+{
+    if (registerUser(this->loginuser->text(), this->loginpassword->text()) == 1){
+        //goToPage2();
     }
 
     //if(this->loginuser->text() == "42")
