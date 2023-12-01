@@ -1,7 +1,16 @@
 {
-"users":[
-  {
-    "user": "evan",
-    "pass": "1234"
-  }]
+    "users": [
+        {
+            "pass": "pass",
+            "user": "user"
+        },
+        {
+            "pass": "pass1",
+            "user": "user1"
+        },
+        {
+            "pass": "pass1",
+            "user": "user2"
+        }
+    ]
 }
