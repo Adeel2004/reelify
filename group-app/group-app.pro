@@ -13,12 +13,16 @@ SOURCES += \
     homepage.cpp \
     login.cpp \
     main.cpp \
-    main_window.cpp
+    main_window.cpp \
+    menubar.cpp \
+    titlebar.cpp
 
 HEADERS += \
     homepage.h \
     login.h \
-    main_window.h
+    main_window.h \
+    menubar.h \
+    titlebar.h
 
 FORMS += \
     main_window.ui
