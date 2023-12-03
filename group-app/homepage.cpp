@@ -51,7 +51,6 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
 
     QVBoxLayout *layout = new QVBoxLayout(this);
     TitleBar *titlebar = new TitleBar(this);
-    //QHBoxLayout *menubar = new QHBoxLayout(this);
     MenuBar *menubar = new MenuBar(this);
 
     // Create a scroll area
@@ -123,5 +122,6 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
     layout->addWidget(scrollArea);
 
     //layout->addLayout(menubar);
+    connect(menubar->settings, &QPushButton::clicked, this, &HomePage::goToSettings);
     layout->addWidget(menubar);
 }

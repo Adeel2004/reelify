@@ -15,6 +15,7 @@ public:
 
 signals:
     void goToPage1();
+    void goToSettings();
 
 private:
     QPushButton *buttonPage2;

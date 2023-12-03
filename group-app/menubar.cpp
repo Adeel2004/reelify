@@ -2,6 +2,7 @@
 #include <QPushButton>
 #include <QLabel>
 #include <QHBoxLayout>
+#include "homepage.h"
 
 MenuBar::MenuBar(QWidget *parent) : QWidget(parent) {
 //    QHBoxLayout *titlebar = new QHBoxLayout();
@@ -13,7 +14,7 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent) {
     cam->setText("Camera");
     QPushButton *personalfeed = new QPushButton();
     personalfeed->setText("Personal Feed");
-    QPushButton *settings = new QPushButton();
+    settings = new QPushButton();
     settings->setText("Settings");
 
     feed->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color: rgb(142, 169, 161); color: rgb(9, 12, 10);}");

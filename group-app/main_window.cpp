@@ -9,6 +9,7 @@
 #include "QStackedWidget"
 #include "login.h"
 #include "homepage.h"
+#include "settingspage.h"
 
 
 main_window::main_window(QWidget *parent)
@@ -29,10 +30,12 @@ main_window::main_window(QWidget *parent)
     // Create two pages from external files
     LoginPage *loginPage = new LoginPage(this);
     HomePage *homePage = new HomePage(this);
+    SettingsPage *settingsPage = new SettingsPage(this);
 
     // Add pages to stacked widget
     stackedWidget->addWidget(loginPage);
     stackedWidget->addWidget(homePage);
+    stackedWidget->addWidget(settingsPage);
 
     // Connect signal to switch pages
     connect(loginPage, &LoginPage::goToPage2, [=]() {
@@ -41,6 +44,10 @@ main_window::main_window(QWidget *parent)
 
     connect(homePage, &HomePage::goToPage1, [=]() {
         stackedWidget->setCurrentIndex(0); // Show Page 1
+    });
+
+    connect(homePage, &HomePage::goToSettings, [=]() {
+        stackedWidget->setCurrentIndex(2);
     });
 
     // Layout for central widget

@@ -3,6 +3,7 @@
 
 #include <QAbstractItemModel>
 #include <QWidget>
+#include <QPushButton>
 
 class MenuBar : public QWidget
 {
@@ -10,6 +11,7 @@ class MenuBar : public QWidget
 
 public:
     explicit MenuBar(QWidget *parent = nullptr);
+    QPushButton *settings;
 
 private:
 };
