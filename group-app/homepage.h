@@ -14,8 +14,11 @@ public:
     explicit HomePage(QWidget *parent = nullptr);
 
 signals:
-    void goToPage1();
+    void goToLoginpage();
     void goToSettings();
+    void goToFeed();
+    void goToCam();
+    void goToPersonalFeed();
 
 private:
     QPushButton *buttonPage2;

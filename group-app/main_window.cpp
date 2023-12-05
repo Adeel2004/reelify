@@ -10,6 +10,7 @@
 #include "login.h"
 #include "homepage.h"
 #include "settingspage.h"
+#include "campage.h"
 
 
 main_window::main_window(QWidget *parent)
@@ -32,22 +33,32 @@ main_window::main_window(QWidget *parent)
     HomePage *homePage = new HomePage(this);
     SettingsPage *settingsPage = new SettingsPage(this);
 
+    CamPage *camPage = new CamPage(this);
+
     // Add pages to stacked widget
     stackedWidget->addWidget(loginPage);
     stackedWidget->addWidget(homePage);
+
+
     stackedWidget->addWidget(settingsPage);
+    stackedWidget->addWidget(camPage);
 
     // Connect signal to switch pages
-    connect(loginPage, &LoginPage::goToPage2, [=]() {
-        stackedWidget->setCurrentIndex(1); // Show Page 2
-    });
 
-    connect(homePage, &HomePage::goToPage1, [=]() {
+    connect(homePage, &HomePage::goToLoginpage, [=]() {
         stackedWidget->setCurrentIndex(0); // Show Page 1
     });
 
+    connect(loginPage, &LoginPage::goToHomepage, [=]() {
+        stackedWidget->setCurrentIndex(1); // Show Page 2
+    });
+
     connect(homePage, &HomePage::goToSettings, [=]() {
-        stackedWidget->setCurrentIndex(2);
+        stackedWidget->setCurrentIndex(2); // Show Page 1
+    });
+
+    connect(settingsPage, &SettingsPage::goToFeed, [=]() {
+        stackedWidget->setCurrentIndex(1); // Show Page 1
     });
 
     // Layout for central widget

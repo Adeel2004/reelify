@@ -11,6 +11,8 @@ class SettingsPage : public QWidget
 
 public:
     explicit SettingsPage(QWidget *parent = nullptr);
+signals:
+    void goToFeed();
 private:
 };
 

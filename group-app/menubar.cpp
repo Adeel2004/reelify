@@ -8,11 +8,11 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent) {
 //    QHBoxLayout *titlebar = new QHBoxLayout();
     QHBoxLayout *menubarLayout = new QHBoxLayout(this);  // Set the layout for the menubar widget
 
-    QPushButton *feed = new QPushButton();
+    feed = new QPushButton();
     feed->setText("Feed");
-    QPushButton *cam = new QPushButton();
+    cam = new QPushButton();
     cam->setText("Camera");
-    QPushButton *personalfeed = new QPushButton();
+    personalfeed = new QPushButton();
     personalfeed->setText("Personal Feed");
     settings = new QPushButton();
     settings->setText("Settings");

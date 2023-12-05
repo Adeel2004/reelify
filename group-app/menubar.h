@@ -12,6 +12,9 @@ class MenuBar : public QWidget
 public:
     explicit MenuBar(QWidget *parent = nullptr);
     QPushButton *settings;
+    QPushButton *personalfeed;
+    QPushButton *cam;
+    QPushButton *feed;
 
 private:
 };

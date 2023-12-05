@@ -177,7 +177,7 @@ int checkLogin(QString user, QString pass){
 void LoginPage::handleLoginButtonClicked()
 {
     if (checkLogin(this->loginuser->text(), this->loginpassword->text()) == 1){
-        goToPage2();
+        goToHomepage();
     }
 
     //if(this->loginuser->text() == "42")

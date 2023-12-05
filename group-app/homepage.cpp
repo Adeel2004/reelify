@@ -116,12 +116,14 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
     scrollArea->setWidgetResizable(true);
 
     // Add the scroll area to the main layout
-    //layout->addLayout(titlebar);
     layout->addWidget(titlebar);
 
     layout->addWidget(scrollArea);
 
-    //layout->addLayout(menubar);
+    //connect(menubar->settings, &QPushButton::clicked, this, &HomePage::goToSettings);
+    //connect(menubar->feed, &QPushButton::clicked, this, &HomePage::goToFeed);
+
     connect(menubar->settings, &QPushButton::clicked, this, &HomePage::goToSettings);
+
     layout->addWidget(menubar);
 }

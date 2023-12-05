@@ -11,4 +11,6 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     layout->addWidget(titlebar);
     layout->addStretch();
     layout->addWidget(menubar);
+
+    connect(menubar->feed, &QPushButton::clicked, this, &SettingsPage::goToFeed);
 }

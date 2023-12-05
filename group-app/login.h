@@ -17,7 +17,7 @@ public:
     explicit LoginPage(QWidget *parent = nullptr);
 
 signals:
-    void goToPage2();
+    void goToHomepage();
 
 private:
     QPushButton *loginbtn;
