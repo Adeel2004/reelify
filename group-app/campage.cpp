@@ -17,4 +17,5 @@ CamPage::CamPage(QWidget *parent) : QWidget(parent)
 
     connect(menubar->settings, &QPushButton::clicked, this, &CamPage::goToSettings);
     connect(menubar->feed, &QPushButton::clicked, this, &CamPage::goToFeed);
+    connect(menubar->personalfeed, &QPushButton::clicked, this, &CamPage::goToPersonalFeed);
 }

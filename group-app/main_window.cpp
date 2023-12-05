@@ -11,7 +11,7 @@
 #include "homepage.h"
 #include "settingspage.h"
 #include "campage.h"
-
+#include "personal_feed.h"
 
 main_window::main_window(QWidget *parent)
     : QMainWindow(parent),
@@ -32,6 +32,7 @@ main_window::main_window(QWidget *parent)
     LoginPage *loginPage = new LoginPage(this);
     HomePage *homePage = new HomePage(this);
     SettingsPage *settingsPage = new SettingsPage(this);
+    PersonalFeedPage *personalFeedPage = new PersonalFeedPage(this);
 
     CamPage *camPage = new CamPage(this);
 
@@ -42,6 +43,7 @@ main_window::main_window(QWidget *parent)
 
     stackedWidget->addWidget(settingsPage);
     stackedWidget->addWidget(camPage);
+    stackedWidget->addWidget(personalFeedPage);
 
     // 0 : login page
     // 1 : home/feed page
@@ -71,6 +73,11 @@ main_window::main_window(QWidget *parent)
         stackedWidget->setCurrentIndex(3);
     });
 
+    // Connect home to personal feed
+    connect(homePage, &HomePage::goToPersonalFeed, [=]() {
+        stackedWidget->setCurrentIndex(4);
+    });
+
     // Connect settings to home/feed
     connect(settingsPage, &SettingsPage::goToFeed, [=]() {
         stackedWidget->setCurrentIndex(1);
@@ -81,6 +88,10 @@ main_window::main_window(QWidget *parent)
         stackedWidget->setCurrentIndex(1);
     });
 
+    // Connect settings to personal feed
+    connect(settingsPage, &SettingsPage::goToPersonalFeed, [=]() {
+        stackedWidget->setCurrentIndex(4);
+    });
 
     // Connect cam to feed
     connect(camPage, &CamPage::goToFeed, [=]() {
@@ -91,6 +102,28 @@ main_window::main_window(QWidget *parent)
     connect(camPage, &CamPage::goToSettings, [=]() {
         stackedWidget->setCurrentIndex(2);
     });
+
+    // Connect cam to personal feed
+    connect(camPage, &CamPage::goToPersonalFeed, [=]() {
+        stackedWidget->setCurrentIndex(4);
+    });
+
+    // Connect personal feed to home/feed
+    connect(personalFeedPage, &PersonalFeedPage::goToFeed, [=]() {
+        stackedWidget->setCurrentIndex(1);
+    });
+
+    // Connect personal feed to settings
+    connect(personalFeedPage, &PersonalFeedPage::goToSettings, [=]() {
+        stackedWidget->setCurrentIndex(2);
+    });
+
+    // Connect personal feed to cam
+    connect(personalFeedPage, &PersonalFeedPage::goToCam, [=]() {
+        stackedWidget->setCurrentIndex(3);
+    });
+
+
 
     // Layout for central widget
     QVBoxLayout *mainLayout = new QVBoxLayout(centralWidget);

@@ -16,4 +16,5 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
 
     connect(menubar->feed, &QPushButton::clicked, this, &SettingsPage::goToFeed);
     connect(menubar->cam, &QPushButton::clicked, this, &SettingsPage::goToCam);
+    connect(menubar->personalfeed, &QPushButton::clicked, this, &SettingsPage::goToPersonalFeed);
 }

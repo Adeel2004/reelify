@@ -16,6 +16,7 @@ SOURCES += \
     main.cpp \
     main_window.cpp \
     menubar.cpp \
+    personal_feed.cpp \
     settingspage.cpp \
     titlebar.cpp
 
@@ -25,6 +26,7 @@ HEADERS += \
     login.h \
     main_window.h \
     menubar.h \
+    personal_feed.h \
     settingspage.h \
     titlebar.h
 

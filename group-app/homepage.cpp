@@ -127,6 +127,7 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
 
     connect(menubar->settings, &QPushButton::clicked, this, &HomePage::goToSettings);
     connect(menubar->cam, &QPushButton::clicked, this, &HomePage::goToCam);
+    connect(menubar->personalfeed, &QPushButton::clicked, this, &HomePage::goToPersonalFeed);
 
     layout->addWidget(menubar);
 }
