@@ -4,13 +4,18 @@
 #include <QAbstractItemModel>
 #include <QWidget>
 
+class QLabel;
+
 class TitleBar : public QWidget
 {
     Q_OBJECT
 
 public:
     explicit TitleBar(QWidget *parent = nullptr);
+    void setTitle(const QString &newTitle);
+
 private:
+    QLabel *title; //
 };
 
 

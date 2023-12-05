@@ -12,5 +12,8 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     layout->addStretch();
     layout->addWidget(menubar);
 
+    titlebar->setTitle("Settings");
+
     connect(menubar->feed, &QPushButton::clicked, this, &SettingsPage::goToFeed);
+    connect(menubar->cam, &QPushButton::clicked, this, &SettingsPage::goToCam);
 }

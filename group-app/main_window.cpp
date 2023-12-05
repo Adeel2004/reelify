@@ -43,22 +43,53 @@ main_window::main_window(QWidget *parent)
     stackedWidget->addWidget(settingsPage);
     stackedWidget->addWidget(camPage);
 
+    // 0 : login page
+    // 1 : home/feed page
+    // 2 : settings
+    // 3 : cam page (?)
+    // 4 : personal feed
+
     // Connect signal to switch pages
 
+    // Connect home to login (for logout)
     connect(homePage, &HomePage::goToLoginpage, [=]() {
-        stackedWidget->setCurrentIndex(0); // Show Page 1
+        stackedWidget->setCurrentIndex(0);
     });
 
+    // Connect login to home/feed
     connect(loginPage, &LoginPage::goToHomepage, [=]() {
-        stackedWidget->setCurrentIndex(1); // Show Page 2
+        stackedWidget->setCurrentIndex(1);
     });
 
+    // Connect home to settings
     connect(homePage, &HomePage::goToSettings, [=]() {
-        stackedWidget->setCurrentIndex(2); // Show Page 1
+        stackedWidget->setCurrentIndex(2);
     });
 
+    // Connect home to cam page
+    connect(homePage, &HomePage::goToCam, [=]() {
+        stackedWidget->setCurrentIndex(3);
+    });
+
+    // Connect settings to home/feed
     connect(settingsPage, &SettingsPage::goToFeed, [=]() {
-        stackedWidget->setCurrentIndex(1); // Show Page 1
+        stackedWidget->setCurrentIndex(1);
+    });
+
+    // Connect settings to cam
+    connect(settingsPage, &SettingsPage::goToCam, [=]() {
+        stackedWidget->setCurrentIndex(1);
+    });
+
+
+    // Connect cam to feed
+    connect(camPage, &CamPage::goToFeed, [=]() {
+        stackedWidget->setCurrentIndex(1);
+    });
+
+    // Connect cam to settings
+    connect(camPage, &CamPage::goToSettings, [=]() {
+        stackedWidget->setCurrentIndex(2);
     });
 
     // Layout for central widget

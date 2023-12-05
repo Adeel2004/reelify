@@ -118,12 +118,15 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
     // Add the scroll area to the main layout
     layout->addWidget(titlebar);
 
+    titlebar->setTitle("Feed");
+
     layout->addWidget(scrollArea);
 
     //connect(menubar->settings, &QPushButton::clicked, this, &HomePage::goToSettings);
     //connect(menubar->feed, &QPushButton::clicked, this, &HomePage::goToFeed);
 
     connect(menubar->settings, &QPushButton::clicked, this, &HomePage::goToSettings);
+    connect(menubar->cam, &QPushButton::clicked, this, &HomePage::goToCam);
 
     layout->addWidget(menubar);
 }

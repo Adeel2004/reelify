@@ -11,6 +11,12 @@ class CamPage : public QWidget
 
 public:
     explicit CamPage(QWidget *parent = nullptr);
+signals:
+    void goToLoginpage();
+    void goToSettings();
+    void goToFeed();
+    void goToCam();
+    void goToPersonalFeed();
 private:
 };
 

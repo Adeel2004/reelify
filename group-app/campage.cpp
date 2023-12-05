@@ -12,4 +12,9 @@ CamPage::CamPage(QWidget *parent) : QWidget(parent)
     layout->addWidget(titlebar);
     layout->addStretch();
     layout->addWidget(menubar);
+
+    titlebar->setTitle("Cam");
+
+    connect(menubar->settings, &QPushButton::clicked, this, &CamPage::goToSettings);
+    connect(menubar->feed, &QPushButton::clicked, this, &CamPage::goToFeed);
 }

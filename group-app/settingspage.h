@@ -12,7 +12,11 @@ class SettingsPage : public QWidget
 public:
     explicit SettingsPage(QWidget *parent = nullptr);
 signals:
+    void goToLoginpage();
+    void goToSettings();
     void goToFeed();
+    void goToCam();
+    void goToPersonalFeed();
 private:
 };
 
