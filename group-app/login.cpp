@@ -21,7 +21,7 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     QHBoxLayout *buttonlayout = new QHBoxLayout(this);
 
     QLabel *title = new QLabel(this);
-    title->setText("Title");
+    title->setText(" Welcome to Reelify\nplease login or sign up !");
     title->setStyleSheet("QLabel { color :rgb(9, 12, 10); font-size: 32px; font-family: JetBrains Mono; font-weight: bold; }");
 
     titlelayout->addStretch();

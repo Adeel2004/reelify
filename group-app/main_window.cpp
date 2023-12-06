@@ -51,76 +51,82 @@ main_window::main_window(QWidget *parent)
     // 3 : cam page (?)
     // 4 : personal feed
 
-    // Connect signal to switch pages
+    int login_flag = 0;
+    int feed_flag = 1;
+    int settings_flag = 2;
+    int cam_flag = 3;
+    int personal_feed_flag = 4;
 
+
+    // Connect signal to switch pages
     // Connect home to login (for logout)
     connect(homePage, &HomePage::goToLoginpage, [=]() {
-        stackedWidget->setCurrentIndex(0);
+        stackedWidget->setCurrentIndex(login_flag);
     });
 
     // Connect login to home/feed
     connect(loginPage, &LoginPage::goToHomepage, [=]() {
-        stackedWidget->setCurrentIndex(1);
+        stackedWidget->setCurrentIndex(feed_flag);
     });
 
     // Connect home to settings
     connect(homePage, &HomePage::goToSettings, [=]() {
-        stackedWidget->setCurrentIndex(2);
+        stackedWidget->setCurrentIndex(settings_flag);
     });
 
     // Connect home to cam page
     connect(homePage, &HomePage::goToCam, [=]() {
-        stackedWidget->setCurrentIndex(3);
+        stackedWidget->setCurrentIndex(cam_flag);
     });
 
     // Connect home to personal feed
     connect(homePage, &HomePage::goToPersonalFeed, [=]() {
-        stackedWidget->setCurrentIndex(4);
+        stackedWidget->setCurrentIndex(personal_feed_flag);
     });
 
     // Connect settings to home/feed
     connect(settingsPage, &SettingsPage::goToFeed, [=]() {
-        stackedWidget->setCurrentIndex(1);
+        stackedWidget->setCurrentIndex(feed_flag);
     });
 
     // Connect settings to cam
     connect(settingsPage, &SettingsPage::goToCam, [=]() {
-        stackedWidget->setCurrentIndex(1);
+        stackedWidget->setCurrentIndex(cam_flag);
     });
 
     // Connect settings to personal feed
     connect(settingsPage, &SettingsPage::goToPersonalFeed, [=]() {
-        stackedWidget->setCurrentIndex(4);
+        stackedWidget->setCurrentIndex(personal_feed_flag);
     });
 
     // Connect cam to feed
     connect(camPage, &CamPage::goToFeed, [=]() {
-        stackedWidget->setCurrentIndex(1);
+        stackedWidget->setCurrentIndex(feed_flag);
     });
 
     // Connect cam to settings
     connect(camPage, &CamPage::goToSettings, [=]() {
-        stackedWidget->setCurrentIndex(2);
+        stackedWidget->setCurrentIndex(settings_flag);
     });
 
     // Connect cam to personal feed
     connect(camPage, &CamPage::goToPersonalFeed, [=]() {
-        stackedWidget->setCurrentIndex(4);
+        stackedWidget->setCurrentIndex(personal_feed_flag);
     });
 
     // Connect personal feed to home/feed
     connect(personalFeedPage, &PersonalFeedPage::goToFeed, [=]() {
-        stackedWidget->setCurrentIndex(1);
+        stackedWidget->setCurrentIndex(feed_flag);
     });
 
     // Connect personal feed to settings
     connect(personalFeedPage, &PersonalFeedPage::goToSettings, [=]() {
-        stackedWidget->setCurrentIndex(2);
+        stackedWidget->setCurrentIndex(settings_flag);
     });
 
     // Connect personal feed to cam
     connect(personalFeedPage, &PersonalFeedPage::goToCam, [=]() {
-        stackedWidget->setCurrentIndex(3);
+        stackedWidget->setCurrentIndex(cam_flag);
     });
 
 
