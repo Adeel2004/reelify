@@ -15,39 +15,11 @@
 #include <QJsonArray>
 #include <menubar.h>
 #include <titlebar.h>
+#include <filemanager.h>
 
 HomePage::HomePage(QWidget *parent) : QWidget(parent)
 {
     int buttonMinSize = 80;
-
-    QDir dir = QDir::currentPath();
-    QDir vidDir = dir;
-    QDir metaDir = dir;
-
-    vidDir.cdUp();
-    vidDir.cd("group-app/videos/");
-
-    metaDir.cdUp();
-    metaDir.cd("group-app/data/");
-
-    QStringList files;
-    QByteArray metadata;
-    QFile file;
-    QJsonParseError err;
-
-    file.setFileName(metaDir.path() + "/meta.json");
-    file.open(QIODevice::ReadOnly | QIODevice::Text);
-    metadata = file.readAll();
-    file.close();
-
-    QJsonDocument metadoc = QJsonDocument::fromJson(metadata, &err);
-    QJsonObject metaobj = metadoc.object();
-
-    QJsonArray array = metaobj["files"].toArray();
-
-    foreach( const QFileInfo& entry, vidDir.entryInfoList( QStringList() << "*.wmv", QDir::Files | QDir::NoSymLinks ) ) {
-        files.append(entry.absoluteFilePath());
-    }
 
     QVBoxLayout *layout = new QVBoxLayout(this);
     TitleBar *titlebar = new TitleBar(this);
@@ -57,6 +29,10 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
     QScrollArea *scrollArea = new QScrollArea(this);
     QWidget *scrollWidget = new QWidget(scrollArea);
     QVBoxLayout *scrollLayout = new QVBoxLayout(scrollWidget);
+
+    FileManager *fileMgr = new FileManager();
+    QJsonArray array = fileMgr->getVideoArray();
+    QStringList files = fileMgr->getVideoFiles();
 
     // Add buttons to the scroll layout
     for (int i = 0; i < files.length(); i++)

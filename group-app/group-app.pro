@@ -11,6 +11,7 @@ CONFIG += c++11
 
 SOURCES += \
     campage.cpp \
+    filemanager.cpp \
     homepage.cpp \
     login.cpp \
     main.cpp \
@@ -22,6 +23,7 @@ SOURCES += \
 
 HEADERS += \
     campage.h \
+    filemanager.h \
     homepage.h \
     login.h \
     main_window.h \
