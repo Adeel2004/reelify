@@ -192,8 +192,8 @@ void LoginPage::handleLoginButtonClicked()
 // onClick register button
 void LoginPage::handleRegisterButtonClicked()
 {
-    if (registerUser(this->loginuser->text(), this->loginpassword->text()) == 1){
-        //goToPage2();
+    if (this->loginuser->text().isEmpty() == false && this->loginpassword->text().isEmpty() == false){
+        registerUser(this->loginuser->text(), this->loginpassword->text());
     }
 
     //if(this->loginuser->text() == "42")

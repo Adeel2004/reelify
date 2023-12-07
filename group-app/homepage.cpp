@@ -16,11 +16,10 @@
 #include <menubar.h>
 #include <titlebar.h>
 #include <filemanager.h>
+#include <QMediaPlaylist>
 
 HomePage::HomePage(QWidget *parent) : QWidget(parent)
 {
-    int buttonMinSize = 80;
-
     QVBoxLayout *layout = new QVBoxLayout(this);
     TitleBar *titlebar = new TitleBar(this);
     MenuBar *menubar = new MenuBar(this);
@@ -57,7 +56,11 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
         time->setStyleSheet("QLabel{ color: rgb(9, 12, 10); }");
 
         QUrl videoUrl = QUrl::fromLocalFile(files[i]);
-        mediaPlayer->setMedia(QMediaContent(videoUrl));
+        QMediaPlaylist *playlist = new QMediaPlaylist(mediaPlayer);
+        playlist->addMedia(videoUrl);
+        playlist->setPlaybackMode(QMediaPlaylist::Loop);
+
+        mediaPlayer->setPlaylist(playlist);
 
         mediaPlayer->setVideoOutput(videoWidget);
 
@@ -84,6 +87,7 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
         scrollLayout->addWidget(videoWidget);
 
         // Play the video
+        mediaPlayer->setMuted(true);
         mediaPlayer->play();
     }
 

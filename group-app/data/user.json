@@ -27,6 +27,10 @@
         {
             "pass": "12345",
             "user": "newuser"
+        },
+        {
+            "pass": "abbie",
+            "user": "abbie"
         }
     ]
 }
