@@ -15,6 +15,7 @@ public:
     main_window(QWidget *parent = nullptr);
     ~main_window();
     int darkModeFlag;
+    int fontSizeFlag;
 
 private:
     Ui::main_window *ui;

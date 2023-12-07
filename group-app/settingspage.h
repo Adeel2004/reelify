@@ -19,6 +19,8 @@ signals:
     void goToPersonalFeed();
 
     void toggleDarkMode();
+    void logout();
+    void toggleFontSize();
 private:
 };
 

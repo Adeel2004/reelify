@@ -12,10 +12,23 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
 
     titlebar->setTitle("Settings");
 
+    // Dark mode toggle
     QPushButton *darkModeEnable = new QPushButton();
     darkModeEnable->setText("Toggle Dark Mode");
     connect(darkModeEnable, &QPushButton::clicked, this, &SettingsPage::toggleDarkMode);
     layout->addWidget(darkModeEnable);
+
+    // Log out
+    QPushButton *logoutButton = new QPushButton();
+    logoutButton->setText("Logout");
+    connect(logoutButton, &QPushButton::clicked, this, &SettingsPage::logout);
+    layout->addWidget(logoutButton);
+
+    // Font Size
+    QPushButton *fontSizeToggle = new QPushButton();
+    fontSizeToggle->setText("Toggle Font Size");
+    connect(fontSizeToggle, &QPushButton::clicked, this, &SettingsPage::toggleFontSize);
+    layout->addWidget(fontSizeToggle);
 
     layout->addStretch();
     layout->addWidget(menubar);

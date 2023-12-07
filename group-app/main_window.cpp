@@ -12,6 +12,8 @@
 #include "settingspage.h"
 #include "campage.h"
 #include "personal_feed.h"
+#include <QFont>
+#include <QDebug>
 
 main_window::main_window(QWidget *parent)
     : QMainWindow(parent),
@@ -27,6 +29,9 @@ main_window::main_window(QWidget *parent)
     // Setup light mode
     darkModeFlag = 0;
     centralWidget->setStyleSheet("QWidget { background-color : rgb(226, 233, 227);}");
+
+    // font size toggle
+    fontSizeFlag = 0;
 
     // Stacked widget allows for us to switch between pages
     QStackedWidget *stackedWidget = new QStackedWidget(centralWidget);
@@ -70,6 +75,30 @@ main_window::main_window(QWidget *parent)
             darkModeFlag = 1;
             centralWidget->setStyleSheet("QWidget { background-color : rgb(128, 128, 128);}");
         }
+    });
+
+    // font size toggle
+    connect(settingsPage, &SettingsPage::toggleFontSize, [=]() {
+        qDebug() << ":" << fontSizeFlag;
+        if(fontSizeFlag == 0)
+        {
+            fontSizeFlag = 1;
+            QFont appFont = qApp->font();
+            appFont.setPointSize(12);
+            qApp->setFont(appFont);
+        } else
+        {
+            fontSizeFlag = 0;
+            QFont appFont = qApp->font();
+            appFont.setPointSize(24);
+            qApp->setFont(appFont);
+        }
+        qDebug() << qApp->font().pointSize();
+    });
+
+    // logout
+    connect(settingsPage, &SettingsPage::logout, [=]() {
+        stackedWidget->setCurrentIndex(login_flag);
     });
 
     // Connect signal to switch pages
@@ -142,8 +171,6 @@ main_window::main_window(QWidget *parent)
     connect(personalFeedPage, &PersonalFeedPage::goToCam, [=]() {
         stackedWidget->setCurrentIndex(cam_flag);
     });
-
-
 
     // Layout for central widget
     QVBoxLayout *mainLayout = new QVBoxLayout(centralWidget);
