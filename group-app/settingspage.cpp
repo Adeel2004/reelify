@@ -9,11 +9,16 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     TitleBar *titlebar = new TitleBar(this);
     MenuBar *menubar = new MenuBar(this);
     layout->addWidget(titlebar);
-    layout->addStretch();
-    layout->addWidget(menubar);
 
     titlebar->setTitle("Settings");
 
+    QPushButton *darkModeEnable = new QPushButton();
+    darkModeEnable->setText("Toggle Dark Mode");
+    connect(darkModeEnable, &QPushButton::clicked, this, &SettingsPage::toggleDarkMode);
+    layout->addWidget(darkModeEnable);
+
+    layout->addStretch();
+    layout->addWidget(menubar);
     connect(menubar->feed, &QPushButton::clicked, this, &SettingsPage::goToFeed);
     connect(menubar->cam, &QPushButton::clicked, this, &SettingsPage::goToCam);
     connect(menubar->personalfeed, &QPushButton::clicked, this, &SettingsPage::goToPersonalFeed);

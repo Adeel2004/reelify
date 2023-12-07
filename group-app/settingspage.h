@@ -17,6 +17,8 @@ signals:
     void goToFeed();
     void goToCam();
     void goToPersonalFeed();
+
+    void toggleDarkMode();
 private:
 };
 

@@ -14,6 +14,7 @@ class main_window : public QMainWindow
 public:
     main_window(QWidget *parent = nullptr);
     ~main_window();
+    int darkModeFlag;
 
 private:
     Ui::main_window *ui;

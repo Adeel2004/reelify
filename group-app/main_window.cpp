@@ -22,8 +22,11 @@ main_window::main_window(QWidget *parent)
     // Central Widget for page to use
     QWidget *centralWidget = new QWidget(this);
     centralWidget->setAutoFillBackground(true);
-    centralWidget->setStyleSheet("QWidget { background-color : rgb(226, 233, 227);}");
     setCentralWidget(centralWidget);
+
+    // Setup light mode
+    darkModeFlag = 0;
+    centralWidget->setStyleSheet("QWidget { background-color : rgb(226, 233, 227);}");
 
     // Stacked widget allows for us to switch between pages
     QStackedWidget *stackedWidget = new QStackedWidget(centralWidget);
@@ -57,6 +60,17 @@ main_window::main_window(QWidget *parent)
     int cam_flag = 3;
     int personal_feed_flag = 4;
 
+    connect(settingsPage, &SettingsPage::toggleDarkMode, [=]() {
+        if(darkModeFlag == 1)
+        {
+            darkModeFlag = 0;
+            centralWidget->setStyleSheet("QWidget { background-color : rgb(226, 233, 227);}");
+        } else
+        {
+            darkModeFlag = 1;
+            centralWidget->setStyleSheet("QWidget { background-color : rgb(128, 128, 128);}");
+        }
+    });
 
     // Connect signal to switch pages
     // Connect home to login (for logout)
