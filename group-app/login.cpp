@@ -105,7 +105,7 @@ int registerUser(QString user, QString pass){
 
     for (auto v : array) {
         if( v.toObject()["user"].toString() == user ){
-            return 0;
+            return 2;
         }
     }
 
@@ -178,6 +178,8 @@ void LoginPage::handleLoginButtonClicked()
 {
     if (checkLogin(this->loginuser->text(), this->loginpassword->text()) == 1){
         goToHomepage();
+    } else {
+        this->loginbtn->setText("Incorrect Credentials");
     }
 
     //if(this->loginuser->text() == "42")
@@ -193,7 +195,14 @@ void LoginPage::handleLoginButtonClicked()
 void LoginPage::handleRegisterButtonClicked()
 {
     if (this->loginuser->text().isEmpty() == false && this->loginpassword->text().isEmpty() == false){
-        registerUser(this->loginuser->text(), this->loginpassword->text());
+        int retVal = registerUser(this->loginuser->text(), this->loginpassword->text());
+        if (retVal == 1){
+            this->registerbtn->setText("Registered Account");
+        } else if (retVal == 2){
+            this->registerbtn->setText("Username is taken");
+        } else {
+            this->registerbtn->setText("Error");
+        }
     }
 
     //if(this->loginuser->text() == "42")
