@@ -8,6 +8,7 @@
 #include <QLineEdit>
 #include <QString>
 #include <QJsonValue>
+#include <QLabel>
 
 class LoginPage : public QWidget
 {
@@ -24,6 +25,7 @@ private:
     QPushButton *registerbtn;
     QLineEdit *loginuser;
     QLineEdit *loginpassword;
+    QLabel *errormsg;
     void handleLoginButtonClicked();
     void handleRegisterButtonClicked();
 };

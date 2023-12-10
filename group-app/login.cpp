@@ -19,6 +19,7 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     QHBoxLayout *userlayout = new QHBoxLayout(this);
     QHBoxLayout *passlayout = new QHBoxLayout(this);
     QHBoxLayout *buttonlayout = new QHBoxLayout(this);
+    QHBoxLayout *errorlayout = new QHBoxLayout(this);
 
     QLabel *title = new QLabel(this);
     title->setText(" Welcome to Reelify\nplease login or sign up !");
@@ -27,6 +28,8 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     titlelayout->addStretch();
     titlelayout->addWidget(title);
     titlelayout->addStretch();
+
+    errorlayout->addStretch();
 
     layout->addLayout(titlelayout);
 
@@ -37,6 +40,7 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     layout->addLayout(userlayout);
     layout->addLayout(passlayout);
     layout->addLayout(buttonlayout);
+    layout->addLayout(errorlayout);
 
     // LineEdit for username input
     loginuser = new QLineEdit(this);
@@ -71,6 +75,10 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     registerbtn->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
     registerbtn->setMaximumWidth(250);
     buttonlayout->addWidget(registerbtn);
+
+    errormsg = new QLabel(" ", this);
+    errorlayout->addWidget(errormsg);
+    errorlayout->addStretch();
 
     layout->addStretch();
 
@@ -177,9 +185,13 @@ int checkLogin(QString user, QString pass){
 void LoginPage::handleLoginButtonClicked()
 {
     if (checkLogin(this->loginuser->text(), this->loginpassword->text()) == 1){
+        this->loginuser->clear();
+        this->loginpassword->clear();
+        this->errormsg->clear();
         goToHomepage();
     } else {
-        this->loginbtn->setText("Incorrect Credentials");
+        this->loginpassword->clear();
+        this->errormsg->setText("Incorrect Credentials");
     }
 
     //if(this->loginuser->text() == "42")
@@ -197,11 +209,15 @@ void LoginPage::handleRegisterButtonClicked()
     if (this->loginuser->text().isEmpty() == false && this->loginpassword->text().isEmpty() == false){
         int retVal = registerUser(this->loginuser->text(), this->loginpassword->text());
         if (retVal == 1){
-            this->registerbtn->setText("Registered Account");
+            this->errormsg->setText("Registered Account");
         } else if (retVal == 2){
-            this->registerbtn->setText("Username is taken");
+            this->loginuser->clear();
+            this->loginpassword->clear();
+            this->errormsg->setText("Username is taken");
         } else {
-            this->registerbtn->setText("Error");
+            this->loginuser->clear();
+            this->loginpassword->clear();
+            this->errormsg->setText("Error");
         }
     }
 
