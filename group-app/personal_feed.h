@@ -3,6 +3,7 @@
 
 #include <QAbstractItemModel>
 #include <QWidget>
+#include <QMediaPlayer>
 
 class PersonalFeedPage : public QWidget
 {
@@ -10,6 +11,9 @@ class PersonalFeedPage : public QWidget
 
 public:
     explicit PersonalFeedPage(QWidget *parent = nullptr);
+    void playVideos();
+    void pauseVideos();
+
 signals:
     void goToLoginpage();
     void goToSettings();
@@ -17,6 +21,8 @@ signals:
     void goToCam();
     void goToPersonalFeed();
 private:
+    QMediaPlayer* players[20];
+    int playerCount = 0;
 };
 
 #endif // PERSONAL_FEED_H
