@@ -9,7 +9,6 @@ TitleBar::TitleBar(QWidget *parent) : QWidget(parent)
 
     title = new QLabel(); // Declare title as a member variable
     title->setText("Title");
-    title->setStyleSheet("QLabel { color: rgb(9, 12, 10); font-size: 32px; font-family: JetBrains Mono; font-weight: bold; }");
 
     titlebar->addStretch();
     titlebar->addWidget(title);

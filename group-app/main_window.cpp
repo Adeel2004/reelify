@@ -24,11 +24,11 @@ main_window::main_window(QWidget *parent)
     // Central Widget for page to use
     QWidget *centralWidget = new QWidget(this);
     centralWidget->setAutoFillBackground(true);
+    centralWidget->setStyleSheet(dark);
     setCentralWidget(centralWidget);
 
     // Setup light mode
     darkModeFlag = 0;
-    centralWidget->setStyleSheet("QWidget { background-color : rgb(226, 233, 227);}");
 
     // font size toggle
     fontSizeFlag = 0;
@@ -69,11 +69,11 @@ main_window::main_window(QWidget *parent)
         if(darkModeFlag == 1)
         {
             darkModeFlag = 0;
-            centralWidget->setStyleSheet("QWidget { background-color : rgb(226, 233, 227);}");
+            centralWidget->setStyleSheet(dark);
         } else
         {
             darkModeFlag = 1;
-            centralWidget->setStyleSheet("QWidget { background-color : rgb(128, 128, 128);}");
+            centralWidget->setStyleSheet(light);
         }
     });
 

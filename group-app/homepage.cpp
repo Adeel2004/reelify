@@ -52,9 +52,6 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
             }
         }
 
-        user->setStyleSheet("QLabel { color : rgb(9, 12, 10);} ");
-        time->setStyleSheet("QLabel{ color: rgb(9, 12, 10); }");
-
         QUrl videoUrl = QUrl::fromLocalFile(files[i]);
         QMediaPlaylist *playlist = new QMediaPlaylist(mediaPlayer);
         playlist->addMedia(videoUrl);
