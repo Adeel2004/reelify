@@ -17,6 +17,7 @@ public:
     int darkModeFlag;
     int fontSizeFlag;
 
+
 private:
     Ui::main_window *ui;
 };

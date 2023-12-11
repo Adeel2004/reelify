@@ -42,6 +42,9 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
         QVideoWidget *videoWidget = new QVideoWidget(this);
         QMediaPlayer *mediaPlayer = new QMediaPlayer(this);
 
+        players[i] = mediaPlayer;
+        playerCount++;
+
         user->setText("user: error");
         time->setText("time: error");
 
@@ -88,7 +91,7 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
 
         // Play the video
         mediaPlayer->setMuted(true);
-        mediaPlayer->play();
+        //mediaPlayer->play();
     }
 
     // Set the scroll widget as the widget for the scroll area
@@ -110,4 +113,18 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
     connect(menubar->personalfeed, &QPushButton::clicked, this, &HomePage::goToPersonalFeed);
 
     layout->addWidget(menubar);
+}
+
+void HomePage::playVideos()
+{
+    for (int i = 0; i <= playerCount-1; i++) {
+        players[i]->play();
+    }
+}
+
+void HomePage::pauseVideos()
+{
+    for (int i = 0; i <= playerCount-1; i++) {
+        players[i]->pause();
+    }
 }
