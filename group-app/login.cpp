@@ -22,8 +22,8 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     QHBoxLayout *errorlayout = new QHBoxLayout(this);
 
     QLabel *title = new QLabel(this);
+
     title->setText(" Log in or Sign up!");
-    title->setStyleSheet("QLabel { color :rgb(9, 12, 10); font-size: 32px; font-family: JetBrains Mono; font-weight: bold; }");
 
     titlelayout->addStretch();
     titlelayout->addWidget(title);
@@ -46,8 +46,8 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     loginuser = new QLineEdit(this);
     loginuser->setPlaceholderText("Username");
     loginuser->setAutoFillBackground(true);
-    loginuser->setStyleSheet("QLineEdit { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color : rgb(9, 12, 10);}");
     loginuser->setMaximumWidth(250);
+    loginuser->setMinimumHeight(60);
     userlayout->addWidget(loginuser);
 
     // LineEdit for password input
@@ -56,25 +56,27 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     // Hide password while typing
     loginpassword->setEchoMode(QLineEdit::Password);
     loginpassword->setAutoFillBackground(true);
-    loginpassword->setStyleSheet("QLineEdit { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
     loginpassword->setMaximumWidth(250);
+    loginpassword->setMinimumHeight(60);
     passlayout->addWidget(loginpassword);
 
     // Button to login
     // Doesn't work with keyboard controls :(
     loginbtn = new QPushButton("Login", this);
     loginbtn->setAutoFillBackground(true);
-    loginbtn->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
-    loginbtn->setMaximumWidth(250);
+    loginbtn->setMinimumWidth(125);
+    loginbtn->setMinimumHeight(60);
+    buttonlayout->addStretch();
     buttonlayout->addWidget(loginbtn);
 
     // Button to register
     // Doesn't work with keyboard controls :(
     registerbtn = new QPushButton("Register", this);
     registerbtn->setAutoFillBackground(true);
-    registerbtn->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color :rgb(142, 169, 161); color :rgb(9, 12, 10);}");
-    registerbtn->setMaximumWidth(250);
+    registerbtn->setMinimumWidth(125);
+    registerbtn->setMinimumHeight(60);
     buttonlayout->addWidget(registerbtn);
+    buttonlayout->addStretch();
 
     errormsg = new QLabel(" ", this);
     errorlayout->addWidget(errormsg);

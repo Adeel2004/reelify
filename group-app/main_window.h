@@ -16,6 +16,14 @@ public:
     ~main_window();
     int darkModeFlag;
     int fontSizeFlag;
+    QString dark = "QWidget { background: #272B37}"
+                   "QPushButton { background: #4B7D4B; color: #FFFFFF }"
+                   "QLineEdit { background: #D9D9D9; color: #98FB98 }"
+                   "QLabel { color: #98FB98 }";
+    QString light = "QWidget { background: #E0E0E0 }"
+                    "QPushButton { background: #792063; color: #FFFFFF }"
+                    "QLineEdit { background: #000000; color: #792063 }"
+                    "QLabel { color: #792063 }";
 
 
 private:

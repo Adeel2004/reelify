@@ -17,11 +17,6 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent) {
     settings = new QPushButton();
     settings->setText("Settings");
 
-    feed->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color: rgb(142, 169, 161); color: rgb(9, 12, 10);}");
-    cam->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color: rgb(142, 169, 161); color: rgb(9, 12, 10);}");
-    personalfeed->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color: rgb(142, 169, 161); color: rgb(9, 12, 10);}");
-    settings->setStyleSheet("QPushButton { border: none; border-radius: 3px; background-color: rgb(142, 169, 161); color: rgb(9, 12, 10);}");
-
     int buttonMinSize = 80;
     feed->setMinimumHeight(buttonMinSize);
     cam->setMinimumHeight(buttonMinSize);
