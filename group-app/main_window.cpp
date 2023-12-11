@@ -109,6 +109,7 @@ main_window::main_window(QWidget *parent)
 
     // Connect login to home/feed
     connect(loginPage, &LoginPage::goToHomepage, [=]() {
+        homePage->playVideos();
         stackedWidget->setCurrentIndex(feed_flag);
     });
 
@@ -124,6 +125,7 @@ main_window::main_window(QWidget *parent)
 
     // Connect home to personal feed
     connect(homePage, &HomePage::goToPersonalFeed, [=]() {
+        personalFeedPage->playVideos();
         stackedWidget->setCurrentIndex(personal_feed_flag);
     });
 

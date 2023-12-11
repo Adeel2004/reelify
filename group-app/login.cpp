@@ -22,7 +22,8 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     QHBoxLayout *errorlayout = new QHBoxLayout(this);
 
     QLabel *title = new QLabel(this);
-    title->setText(" Welcome to Reelify\nplease login or sign up !");
+
+    title->setText(" Log in or Sign up!");
 
     titlelayout->addStretch();
     titlelayout->addWidget(title);

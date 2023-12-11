@@ -25,6 +25,7 @@ public:
                     "QLineEdit { background: #666666; color: #792063 }"
                     "QLabel { color: #792063 }";
 
+
 private:
     Ui::main_window *ui;
 };
