@@ -10,8 +10,8 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     QHBoxLayout *dark = new QHBoxLayout();
     QHBoxLayout *logout = new QHBoxLayout();
     QHBoxLayout *font = new QHBoxLayout();
-    TitleBar *titlebar = new TitleBar(this);
-    MenuBar *menubar = new MenuBar(this);
+    TitleBar *titlebar = new TitleBar();
+    MenuBar *menubar = new MenuBar();
 
     layout->addWidget(titlebar);
     titlebar->setTitle("Settings");

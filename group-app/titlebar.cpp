@@ -6,8 +6,8 @@
 TitleBar::TitleBar(QWidget *parent) : QWidget(parent)
 {
     QVBoxLayout *titlemeta = new QVBoxLayout(this);
-    QHBoxLayout *titlebar = new QHBoxLayout(this);
-    QHBoxLayout *reelifybar = new QHBoxLayout(this);
+    QHBoxLayout *titlebar = new QHBoxLayout();
+    QHBoxLayout *reelifybar = new QHBoxLayout();
 
     title = new QLabel(); // Declare title as a member variable
     reelify = new QLabel(); // Declare title as a member variable

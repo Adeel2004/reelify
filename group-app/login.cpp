@@ -16,13 +16,13 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
 {
     // Create main layout
     QVBoxLayout *layout = new QVBoxLayout(this);
-    QHBoxLayout *titlelayout = new QHBoxLayout(this);
-    QHBoxLayout *userlayout = new QHBoxLayout(this);
-    QHBoxLayout *passlayout = new QHBoxLayout(this);
-    QHBoxLayout *buttonlayout = new QHBoxLayout(this);
-    QHBoxLayout *errorlayout = new QHBoxLayout(this);
+    QHBoxLayout *titlelayout = new QHBoxLayout();
+    QHBoxLayout *userlayout = new QHBoxLayout();
+    QHBoxLayout *passlayout = new QHBoxLayout();
+    QHBoxLayout *buttonlayout = new QHBoxLayout();
+    QHBoxLayout *errorlayout = new QHBoxLayout();
 
-    TitleBar *titlebar = new TitleBar(this);
+    TitleBar *titlebar = new TitleBar();
 
     titlebar->setTitle(" Log in or Sign up!");
 
@@ -44,7 +44,7 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     layout->addLayout(errorlayout);
 
     // LineEdit for username input
-    loginuser = new QLineEdit(this);
+    loginuser = new QLineEdit();
     loginuser->setPlaceholderText("Username");
     loginuser->setAutoFillBackground(true);
     loginuser->setMaximumWidth(250);
@@ -52,7 +52,7 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     userlayout->addWidget(loginuser);
 
     // LineEdit for password input
-    loginpassword = new QLineEdit(this);
+    loginpassword = new QLineEdit();
     loginpassword->setPlaceholderText("Password");
     // Hide password while typing
     loginpassword->setEchoMode(QLineEdit::Password);

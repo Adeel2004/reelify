@@ -22,7 +22,7 @@ main_window::main_window(QWidget *parent)
     ui->setupUi(this);
 
     // Central Widget for page to use
-    QWidget *centralWidget = new QWidget(this);
+    QWidget *centralWidget = new QWidget();
     centralWidget->setAutoFillBackground(true);
     centralWidget->setStyleSheet(dark_small);
     setCentralWidget(centralWidget);
@@ -37,12 +37,11 @@ main_window::main_window(QWidget *parent)
     QStackedWidget *stackedWidget = new QStackedWidget(centralWidget);
 
     // Create two pages from external files
-    LoginPage *loginPage = new LoginPage(this);
-    HomePage *homePage = new HomePage(this);
-    SettingsPage *settingsPage = new SettingsPage(this);
-    PersonalFeedPage *personalFeedPage = new PersonalFeedPage(this);
-
-    CamPage *camPage = new CamPage(this);
+    LoginPage *loginPage = new LoginPage();
+    HomePage *homePage = new HomePage();
+    SettingsPage *settingsPage = new SettingsPage();
+    PersonalFeedPage *personalFeedPage = new PersonalFeedPage();
+    CamPage *camPage = new CamPage();
 
     // Add pages to stacked widget
     stackedWidget->addWidget(loginPage);
