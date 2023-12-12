@@ -1,40 +1,12 @@
 {
     "users": [
         {
-            "pass": "pass",
-            "user": "user"
-        },
-        {
-            "pass": "pass1",
-            "user": "user1"
-        },
-        {
-            "pass": "pass1",
-            "user": "user2"
-        },
-        {
             "pass": "jarvis",
             "user": "olly"
         },
         {
             "pass": "pass",
             "user": "ozzy"
-        },
-        {
-            "pass": "12345",
-            "user": "new_user"
-        },
-        {
-            "pass": "12345",
-            "user": "newuser"
-        },
-        {
-            "pass": "abbie",
-            "user": "abbie"
-        },
-        {
-            "pass": "new",
-            "user": "new"
         }
     ]
 }
