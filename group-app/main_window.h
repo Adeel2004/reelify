@@ -16,14 +16,22 @@ public:
     ~main_window();
     int darkModeFlag;
     int fontSizeFlag;
-    QString dark = "QWidget { background: #272B37 }"
-                   "QPushButton { background: #4B7D4B; color: #FFFFFF; font-family: inter }"
-                   "QLineEdit { background: #333333; color: #98FB98; font-family: inter }"
-                   "QLabel { color: #98FB98; font-family: inter }";
-    QString light = "QWidget { background: #E0E0E0 }"
-                    "QPushButton { background: #792063; color: #FFFFFF; font-family: inter }"
-                    "QLineEdit { background: #CCCCCC; color: #792063; font-family: inter }"
-                    "QLabel { color: #792063; font-family: inter }";
+    QString dark_small = "QWidget { background: #272B37 }"
+                   "QPushButton { background: #4B7D4B; color: #FFFFFF; font-family: inter; font-size: 18px }"
+                   "QLineEdit { background: #333333; color: #98FB98; font-family: inter; font-size: 18px }"
+                   "QLabel { color: #98FB98; font-family: inter; font-size: 18px }";
+    QString light_small = "QWidget { background: #E0E0E0 }"
+                    "QPushButton { background: #792063; color: #FFFFFF; font-family: inter; font-size: 18px }"
+                    "QLineEdit { background: #CCCCCC; color: #792063; font-family: inter; font-size: 18px }"
+                    "QLabel { color: #792063; font-family: inter; font-size: 18px }";
+    QString dark_large = "QWidget { background: #272B37 }"
+                         "QPushButton { background: #4B7D4B; color: #FFFFFF; font-family: inter; font-size: 28px }"
+                         "QLineEdit { background: #333333; color: #98FB98; font-family: inter; font-size: 28px }"
+                         "QLabel { color: #98FB98; font-family: inter; font-size: 28px }";
+    QString light_large = "QWidget { background: #E0E0E0 }"
+                          "QPushButton { background: #792063; color: #FFFFFF; font-family: inter; font-size: 28px }"
+                          "QLineEdit { background: #CCCCCC; color: #792063; font-family: inter; font-size: 28px }"
+                          "QLabel { color: #792063; font-family: inter; font-size: 28px }";
 
 
 private:

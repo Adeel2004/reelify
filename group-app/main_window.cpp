@@ -24,7 +24,7 @@ main_window::main_window(QWidget *parent)
     // Central Widget for page to use
     QWidget *centralWidget = new QWidget(this);
     centralWidget->setAutoFillBackground(true);
-    centralWidget->setStyleSheet(dark);
+    centralWidget->setStyleSheet(dark_small);
     setCentralWidget(centralWidget);
 
     // Setup light mode
@@ -66,34 +66,38 @@ main_window::main_window(QWidget *parent)
     int personal_feed_flag = 4;
 
     connect(settingsPage, &SettingsPage::toggleDarkMode, [=]() {
-        if(darkModeFlag == 1)
-        {
+        if(darkModeFlag == 1 && fontSizeFlag == 0) {
             darkModeFlag = 0;
-            centralWidget->setStyleSheet(dark);
-        } else
-        {
+            centralWidget->setStyleSheet(dark_small);
+        } else if (darkModeFlag == 1 && fontSizeFlag == 1) {
+            darkModeFlag = 0;
+            centralWidget->setStyleSheet(dark_large);
+        } else if (darkModeFlag == 0 && fontSizeFlag == 0) {
             darkModeFlag = 1;
-            centralWidget->setStyleSheet(light);
+            centralWidget->setStyleSheet(light_small);
+        } else if (darkModeFlag == 0 && fontSizeFlag == 1){
+            darkModeFlag = 1;
+            centralWidget->setStyleSheet(light_large);
         }
+        ensurePolished();
     });
 
     // font size toggle
     connect(settingsPage, &SettingsPage::toggleFontSize, [=]() {
-        qDebug() << ":" << fontSizeFlag;
-        if(fontSizeFlag == 0)
-        {
+        if(darkModeFlag == 0 && fontSizeFlag == 0) {
             fontSizeFlag = 1;
-            QFont appFont = qApp->font();
-            appFont.setPointSize(12);
-            qApp->setFont(appFont);
-        } else
-        {
+            centralWidget->setStyleSheet(dark_large);
+        } else if (darkModeFlag == 0 && fontSizeFlag == 1) {
             fontSizeFlag = 0;
-            QFont appFont = qApp->font();
-            appFont.setPointSize(24);
-            qApp->setFont(appFont);
+            centralWidget->setStyleSheet(dark_small);
+        } else if (darkModeFlag == 1 && fontSizeFlag == 0) {
+            fontSizeFlag = 1;
+            centralWidget->setStyleSheet(light_large);
+        } else if (darkModeFlag == 1 && fontSizeFlag == 1) {
+            fontSizeFlag = 0;
+            centralWidget->setStyleSheet(light_small);
         }
-        qDebug() << qApp->font().pointSize();
+        ensurePolished();
     });
 
     // logout
