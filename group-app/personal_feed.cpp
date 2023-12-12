@@ -25,7 +25,7 @@ PersonalFeedPage::PersonalFeedPage(QWidget *parent) : QWidget(parent)
     QVBoxLayout *layout = new QVBoxLayout(this);
     TitleBar *titlebar = new TitleBar(this);
     MenuBar *menubar = new MenuBar(this);
-    titlebar->setTitle("Personal Feed");
+    titlebar->setTitle(tr("Personal Feed"));
 
     // Create a scroll area
     QScrollArea *scrollArea = new QScrollArea(this);

@@ -9,13 +9,24 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent) {
     QHBoxLayout *menubarLayout = new QHBoxLayout(this);  // Set the layout for the menubar widget
 
     feed = new QPushButton();
-    feed->setText("Feed");
+    QPixmap feed_icon = QPixmap(":/home_icon.png");
+    feed->setIcon(QIcon(feed_icon));
+    feed->setIconSize(QSize(40,40));
+
     cam = new QPushButton();
-    cam->setText("Camera");
+    QPixmap camera_icon = QPixmap(":/camera_icon.png");
+    cam->setIcon(QIcon(camera_icon));
+    cam->setIconSize(QSize(40,40));
+
     personalfeed = new QPushButton();
-    personalfeed->setText("Personal Feed");
+    QPixmap person_icon = QPixmap(":/person_icon.png");
+    personalfeed->setIcon(QIcon(person_icon));
+    personalfeed->setIconSize(QSize(40,40));
+
     settings = new QPushButton();
-    settings->setText("Settings");
+    QPixmap settings_icon = QPixmap(":/settings_icon.png");
+    settings->setIcon(QIcon(settings_icon));
+    settings->setIconSize(QSize(40,40));
 
     int buttonMinSize = 80;
     feed->setMinimumHeight(buttonMinSize);

@@ -21,6 +21,9 @@ signals:
     void toggleDarkMode();
     void logout();
     void toggleFontSize();
+
+    void selectLanguage(int index);
+
 private:
 };
 
