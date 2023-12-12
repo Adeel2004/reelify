@@ -114,14 +114,14 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
 
 void HomePage::playVideos()
 {
-    for (int i = 0; i <= playerCount-1; i++) {
+    for (int i = 0; i < playerCount-1; i++) {
         players[i]->play();
     }
 }
 
 void HomePage::pauseVideos()
 {
-    for (int i = 0; i <= playerCount-1; i++) {
+    for (int i = 0; i < playerCount-1; i++) {
         players[i]->pause();
     }
 }

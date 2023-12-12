@@ -11,6 +11,8 @@ class CamPage : public QWidget
 
 public:
     explicit CamPage(QWidget *parent = nullptr);
+    void uploadVideo();
+
 signals:
     void goToLoginpage();
     void goToSettings();

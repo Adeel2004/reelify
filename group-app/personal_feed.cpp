@@ -117,14 +117,14 @@ PersonalFeedPage::PersonalFeedPage(QWidget *parent) : QWidget(parent)
 
 void PersonalFeedPage::playVideos()
 {
-    for (int i = 0; i <= playerCount-1; i++) {
+    for (int i = 0; i < playerCount-1; i++) {
         players[i]->play();
     }
 }
 
 void PersonalFeedPage::pauseVideos()
 {
-    for (int i = 0; i <= playerCount-1; i++) {
+    for (int i = 0; i < playerCount-1; i++) {
         players[i]->pause();
     }
 }

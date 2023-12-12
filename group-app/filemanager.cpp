@@ -6,9 +6,9 @@
 
 FileManager::FileManager()
 {
-    QDir dir = QDir::currentPath();
-    QDir vidDir = dir;
-    QDir metaDir = dir;
+    dir = QDir::currentPath();
+    vidDir = dir;
+    metaDir = dir;
 
     vidDir.cdUp();
     vidDir.cd("group-app/videos/");
@@ -43,5 +43,10 @@ QStringList FileManager::getVideoFiles()
 QJsonArray FileManager::getVideoArray()
 {
     return array;
+}
+
+QDir FileManager::getVideosDir()
+{
+    return vidDir;
 }
 

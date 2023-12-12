@@ -101,36 +101,42 @@ main_window::main_window(QWidget *parent)
         stackedWidget->setCurrentIndex(login_flag);
     });
 
-    // Connect signal to switch pages
+    // Connect signal to switch pagesr
     // Connect home to login (for logout)
     connect(homePage, &HomePage::goToLoginpage, [=]() {
+        homePage->pauseVideos();
         stackedWidget->setCurrentIndex(login_flag);
     });
 
     // Connect login to home/feed
     connect(loginPage, &LoginPage::goToHomepage, [=]() {
         homePage->playVideos();
+        homePage->playVideos();
         stackedWidget->setCurrentIndex(feed_flag);
     });
 
     // Connect home to settings
     connect(homePage, &HomePage::goToSettings, [=]() {
+        homePage->pauseVideos();
         stackedWidget->setCurrentIndex(settings_flag);
     });
 
     // Connect home to cam page
     connect(homePage, &HomePage::goToCam, [=]() {
+        homePage->pauseVideos();
         stackedWidget->setCurrentIndex(cam_flag);
     });
 
     // Connect home to personal feed
     connect(homePage, &HomePage::goToPersonalFeed, [=]() {
+        homePage->pauseVideos();
         personalFeedPage->playVideos();
         stackedWidget->setCurrentIndex(personal_feed_flag);
     });
 
     // Connect settings to home/feed
     connect(settingsPage, &SettingsPage::goToFeed, [=]() {
+        homePage->playVideos();
         stackedWidget->setCurrentIndex(feed_flag);
     });
 
@@ -141,11 +147,13 @@ main_window::main_window(QWidget *parent)
 
     // Connect settings to personal feed
     connect(settingsPage, &SettingsPage::goToPersonalFeed, [=]() {
+        personalFeedPage->playVideos();
         stackedWidget->setCurrentIndex(personal_feed_flag);
     });
 
     // Connect cam to feed
     connect(camPage, &CamPage::goToFeed, [=]() {
+        homePage->playVideos();
         stackedWidget->setCurrentIndex(feed_flag);
     });
 
@@ -156,21 +164,26 @@ main_window::main_window(QWidget *parent)
 
     // Connect cam to personal feed
     connect(camPage, &CamPage::goToPersonalFeed, [=]() {
+        personalFeedPage->playVideos();
         stackedWidget->setCurrentIndex(personal_feed_flag);
     });
 
     // Connect personal feed to home/feed
     connect(personalFeedPage, &PersonalFeedPage::goToFeed, [=]() {
+        homePage->playVideos();
+        personalFeedPage->pauseVideos();
         stackedWidget->setCurrentIndex(feed_flag);
     });
 
     // Connect personal feed to settings
     connect(personalFeedPage, &PersonalFeedPage::goToSettings, [=]() {
+        personalFeedPage->pauseVideos();
         stackedWidget->setCurrentIndex(settings_flag);
     });
 
     // Connect personal feed to cam
     connect(personalFeedPage, &PersonalFeedPage::goToCam, [=]() {
+        personalFeedPage->pauseVideos();
         stackedWidget->setCurrentIndex(cam_flag);
     });
 
