@@ -58,9 +58,6 @@ PersonalFeedPage::PersonalFeedPage(QWidget *parent) : QWidget(parent)
             }
         }
 
-        user->setStyleSheet("QLabel { color : rgb(9, 12, 10);} ");
-        time->setStyleSheet("QLabel{ color: rgb(9, 12, 10); }");
-
         QUrl videoUrl = QUrl::fromLocalFile(files[i]);
         QMediaPlaylist *playlist = new QMediaPlaylist(mediaPlayer);
         playlist->addMedia(videoUrl);
@@ -103,8 +100,6 @@ PersonalFeedPage::PersonalFeedPage(QWidget *parent) : QWidget(parent)
 
     // Add the scroll area to the main layout
     layout->addWidget(titlebar);
-
-    titlebar->setTitle("Feed");
 
     layout->addWidget(scrollArea);
 
