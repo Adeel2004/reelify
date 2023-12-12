@@ -15,7 +15,7 @@ TitleBar::TitleBar(QWidget *parent) : QWidget(parent)
     title->setText("Title");
 
     title->setStyleSheet("QLabel { font-size: 28px }");
-    reelify->setStyleSheet("QLabel { font-size: 36px; font-family: La Belle Aurore; color: #FFFFFF }");
+    reelify->setStyleSheet("QLabel { font-size: 36px; font-family: La Belle Aurore; }");
 
     titlebar->addStretch();
     titlebar->addWidget(title);
