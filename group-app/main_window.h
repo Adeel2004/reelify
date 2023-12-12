@@ -16,14 +16,14 @@ public:
     ~main_window();
     int darkModeFlag;
     int fontSizeFlag;
-    QString dark = "QWidget { background: #272B37}"
-                   "QPushButton { background: #4B7D4B; color: #FFFFFF }"
-                   "QLineEdit { background: #666666; color: #98FB98 }"
-                   "QLabel { color: #98FB98 }";
+    QString dark = "QWidget { background: #272B37 }"
+                   "QPushButton { background: #4B7D4B; color: #FFFFFF; font-family: inter }"
+                   "QLineEdit { background: #666666; color: #98FB98; font-family: inter }"
+                   "QLabel { color: #98FB98; font-family: inter }";
     QString light = "QWidget { background: #E0E0E0 }"
-                    "QPushButton { background: #792063; color: #FFFFFF }"
-                    "QLineEdit { background: #666666; color: #792063 }"
-                    "QLabel { color: #792063 }";
+                    "QPushButton { background: #792063; color: #FFFFFF; font-family: inter }"
+                    "QLineEdit { background: #666666; color: #792063; font-family: inter }"
+                    "QLabel { color: #792063; font-family: inter }";
 
 
 private:

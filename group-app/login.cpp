@@ -1,6 +1,7 @@
 // login.cpp
 #include "login.h"
 #include "qlineedit.h"
+#include "titlebar.h"
 #include "QSpacerItem"
 #include "QLabel"
 #include <QDir>
@@ -21,12 +22,12 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     QHBoxLayout *buttonlayout = new QHBoxLayout(this);
     QHBoxLayout *errorlayout = new QHBoxLayout(this);
 
-    QLabel *title = new QLabel(this);
+    TitleBar *titlebar = new TitleBar(this);
 
-    title->setText(" Log in or Sign up!");
+    titlebar->setTitle(" Log in or Sign up!");
 
     titlelayout->addStretch();
-    titlelayout->addWidget(title);
+    titlelayout->addWidget(titlebar);
     titlelayout->addStretch();
 
     errorlayout->addStretch();

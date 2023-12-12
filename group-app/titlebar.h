@@ -16,6 +16,7 @@ public:
 
 private:
     QLabel *title; //
+    QLabel *reelify;
 };
 
 
