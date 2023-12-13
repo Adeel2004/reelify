@@ -1,0 +1,9 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource>
+        <file>home_icon.png</file>
+        <file>camera_icon.png</file>
+        <file>settings_icon.png</file>
+        <file>person_icon.png</file>
+    </qresource>
+</RCC>

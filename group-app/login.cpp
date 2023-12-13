@@ -11,9 +11,14 @@
 #include <QJsonValue>
 #include <QMessageBox>
 #include <QPair>
+#include <QTranslator>
+#include <QCoreApplication>
 
 LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
 {
+    //main_window *mainWindow = qobject_cast<main_window*>(parent);
+    //qDebug() << mainWindow->light_small;
+
     // Create main layout
     QVBoxLayout *layout = new QVBoxLayout(this);
     QHBoxLayout *titlelayout = new QHBoxLayout();
@@ -24,7 +29,8 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
 
     TitleBar *titlebar = new TitleBar();
 
-    titlebar->setTitle(" Log in or Sign up!");
+    QString loginString = tr("Log in or Sign up!");
+    titlebar->setTitle(loginString);
 
     titlelayout->addStretch();
     titlelayout->addWidget(titlebar);
@@ -44,16 +50,18 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     layout->addLayout(errorlayout);
 
     // LineEdit for username input
-    loginuser = new QLineEdit();
-    loginuser->setPlaceholderText("Username");
+    loginuser = new QLineEdit(this);
+    loginuser->setPlaceholderText(tr("Username"));
+
     loginuser->setAutoFillBackground(true);
     loginuser->setMaximumWidth(250);
     loginuser->setMinimumHeight(60);
     userlayout->addWidget(loginuser);
 
     // LineEdit for password input
-    loginpassword = new QLineEdit();
-    loginpassword->setPlaceholderText("Password");
+    loginpassword = new QLineEdit(this);
+    loginpassword->setPlaceholderText(tr("Password"));
+
     // Hide password while typing
     loginpassword->setEchoMode(QLineEdit::Password);
     loginpassword->setAutoFillBackground(true);
@@ -63,7 +71,7 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
 
     // Button to login
     // Doesn't work with keyboard controls :(
-    loginbtn = new QPushButton("Login", this);
+    loginbtn = new QPushButton(tr("Login"), this);
     loginbtn->setAutoFillBackground(true);
     loginbtn->setMinimumWidth(125);
     loginbtn->setMinimumHeight(60);
@@ -72,7 +80,7 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
 
     // Button to register
     // Doesn't work with keyboard controls :(
-    registerbtn = new QPushButton("Register", this);
+    registerbtn = new QPushButton(tr("Register"), this);
     registerbtn->setAutoFillBackground(true);
     registerbtn->setMinimumWidth(125);
     registerbtn->setMinimumHeight(60);
@@ -194,7 +202,7 @@ void LoginPage::handleLoginButtonClicked()
         goToHomepage();
     } else {
         this->loginpassword->clear();
-        this->errormsg->setText("Incorrect Credentials");
+        this->errormsg->setText(tr("Incorrect Credentials"));
     }
 
     //if(this->loginuser->text() == "42")
@@ -212,15 +220,15 @@ void LoginPage::handleRegisterButtonClicked()
     if (this->loginuser->text().isEmpty() == false && this->loginpassword->text().isEmpty() == false){
         int retVal = registerUser(this->loginuser->text(), this->loginpassword->text());
         if (retVal == 1){
-            this->errormsg->setText("Registered Account");
+            this->errormsg->setText(tr("Registered Account"));
         } else if (retVal == 2){
             this->loginuser->clear();
             this->loginpassword->clear();
-            this->errormsg->setText("Username is taken");
+            this->errormsg->setText(tr("Username is taken"));
         } else {
             this->loginuser->clear();
             this->loginpassword->clear();
-            this->errormsg->setText("Error");
+            this->errormsg->setText(tr("Error"));
         }
     }
 

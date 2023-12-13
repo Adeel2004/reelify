@@ -21,6 +21,9 @@ main_window::main_window(QWidget *parent)
 {
     ui->setupUi(this);
 
+    translator.load(":/group-app_de.qm");
+    QCoreApplication::installTranslator(&translator);
+
     // Central Widget for page to use
     QWidget *centralWidget = new QWidget();
     centralWidget->setAutoFillBackground(true);
@@ -188,6 +191,19 @@ main_window::main_window(QWidget *parent)
     connect(personalFeedPage, &PersonalFeedPage::goToCam, [=]() {
         personalFeedPage->pauseVideos();
         stackedWidget->setCurrentIndex(cam_flag);
+    });
+
+    connect(settingsPage, &SettingsPage::selectLanguage, [=](int index) {
+        qDebug() << index;
+        // Nothing
+        if(index == 0)
+        {
+            QCoreApplication::removeTranslator(translator);
+        }
+        else if(index == 1)
+        {
+
+        }
     });
 
     // Layout for central widget

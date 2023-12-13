@@ -17,7 +17,7 @@ CamPage::CamPage(QWidget *parent) : QWidget(parent)
 
 
     QPushButton *uploadBtn = new QPushButton();
-    uploadBtn->setText("Upload Video");
+    uploadBtn->setText(tr("Upload Video"));
     connect(uploadBtn, &QPushButton::clicked, this, &CamPage::uploadVideo);
     uploadBtn->setMinimumSize(250, 80);
     uploadlayout->addStretch();
@@ -28,7 +28,7 @@ CamPage::CamPage(QWidget *parent) : QWidget(parent)
     layout->addStretch();
     layout->addWidget(menubar);
 
-    titlebar->setTitle("Camera");
+    titlebar->setTitle(tr("Camera"));
 
     connect(menubar->settings, &QPushButton::clicked, this, &CamPage::goToSettings);
     connect(menubar->feed, &QPushButton::clicked, this, &CamPage::goToFeed);

@@ -2,6 +2,8 @@
 #include "titlebar.h"
 #include "menubar.h"
 #include <QVBoxLayout>
+#include <QComboBox>
+#include <QLabel>
 
 SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
 {
@@ -13,13 +15,12 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     TitleBar *titlebar = new TitleBar();
     MenuBar *menubar = new MenuBar();
 
-    layout->addWidget(titlebar);
-    titlebar->setTitle("Settings");
+    titlebar->setTitle(tr("Settings"));
 
     // Dark mode toggle
     QPushButton *darkModeEnable = new QPushButton();
-    darkModeEnable->setText("Toggle Dark Mode");
-    darkModeEnable->setMinimumSize(250, 80);
+    darkModeEnable->setText(tr("Toggle Dark Mode"));
+
     connect(darkModeEnable, &QPushButton::clicked, this, &SettingsPage::toggleDarkMode);
     dark->addStretch();
     dark->addWidget(darkModeEnable);
@@ -27,8 +28,9 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
 
     // Log out
     QPushButton *logoutButton = new QPushButton();
-    logoutButton->setText("Logout");
+    logoutButton->setText(tr("Logout"));
     logoutButton->setMinimumSize(250, 80);
+
     connect(logoutButton, &QPushButton::clicked, this, &SettingsPage::logout);
     logout->addStretch();
     logout->addWidget(logoutButton);
@@ -36,12 +38,25 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
 
     // Font Size
     QPushButton *fontSizeToggle = new QPushButton();
-    fontSizeToggle->setText("Toggle Font Size");
+    fontSizeToggle->setText(tr("Toggle Font Size"));
     fontSizeToggle->setMinimumSize(250, 80);
+
     connect(fontSizeToggle, &QPushButton::clicked, this, &SettingsPage::toggleFontSize);
     font->addStretch();
     font->addWidget(fontSizeToggle);
     font->addStretch();
+
+    QLabel *languageSelectPrompt = new QLabel(tr("Change Language"));
+    layout->addWidget(languageSelectPrompt);
+    QComboBox *languageSelect = new QComboBox();
+    languageSelect->addItem("");
+    languageSelect->addItem("English");
+    languageSelect->addItem("French");
+    languageSelect->addItem("German");
+
+    connect(languageSelect, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &SettingsPage::selectLanguage);
+
+    layout->addWidget(languageSelect);
 
     settings->addSpacing(15);
     settings->addLayout(dark);

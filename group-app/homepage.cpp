@@ -98,7 +98,7 @@ HomePage::HomePage(QWidget *parent) : QWidget(parent)
     // Add the scroll area to the main layout
     layout->addWidget(titlebar);
 
-    titlebar->setTitle("Feed");
+    titlebar->setTitle(tr("Feed"));
 
     layout->addWidget(scrollArea);
 

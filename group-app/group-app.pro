@@ -35,7 +35,14 @@ HEADERS += \
 FORMS += \
     main_window.ui
 
+TRANSLATIONS += group-app_fr.ts \
+                group-app_de.ts
+
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+RESOURCES += \
+    translations.qrc \
+    icons.qrc

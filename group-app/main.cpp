@@ -6,6 +6,10 @@
 #include <QHBoxLayout>
 #include <QStackedWidget>
 #include <QScrollArea>
+#include <QTranslator>
+#include <QDir>
+#include <QDebug>
+
 
 int main(int argc, char *argv[])
 {

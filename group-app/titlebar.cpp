@@ -12,7 +12,7 @@ TitleBar::TitleBar(QWidget *parent) : QWidget(parent)
     title = new QLabel(); // Declare title as a member variable
     reelify = new QLabel(); // Declare title as a member variable
     reelify->setText("Reelify");
-    title->setText("Title");
+    title->setText(tr("Title"));
 
     title->setStyleSheet("QLabel { font-size: 28px }");
     reelify->setStyleSheet("QLabel { font-size: 40px; font-family: La Belle Aurore }");
