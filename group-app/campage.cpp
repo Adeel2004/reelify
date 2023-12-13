@@ -11,12 +11,12 @@ CamPage::CamPage(QWidget *parent) : QWidget(parent)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
     QHBoxLayout *uploadlayout = new QHBoxLayout();
-    TitleBar *titlebar = new TitleBar();
+    titlebar = new TitleBar();
     MenuBar *menubar = new MenuBar();
     layout->addWidget(titlebar);
 
 
-    QPushButton *uploadBtn = new QPushButton();
+    uploadBtn = new QPushButton();
     uploadBtn->setText(tr("Upload Video"));
     connect(uploadBtn, &QPushButton::clicked, this, &CamPage::uploadVideo);
     uploadBtn->setMinimumSize(250, 80);
@@ -53,4 +53,10 @@ void CamPage::uploadVideo()
             qDebug() << "Error moving the file!";
         }
     }
+}
+
+void CamPage::translate()
+{
+    uploadBtn->setText(tr("Upload Video"));
+    titlebar->setTitle(tr("Camera"));
 }

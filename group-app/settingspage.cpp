@@ -18,7 +18,7 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     titlebar->setTitle(tr("Settings"));
 
     // Dark mode toggle
-    QPushButton *darkModeEnable = new QPushButton();
+    darkModeEnable = new QPushButton();
     darkModeEnable->setText(tr("Toggle Dark Mode"));
 
     connect(darkModeEnable, &QPushButton::clicked, this, &SettingsPage::toggleDarkMode);
@@ -27,7 +27,7 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     dark->addStretch();
 
     // Log out
-    QPushButton *logoutButton = new QPushButton();
+    logoutButton = new QPushButton();
     logoutButton->setText(tr("Logout"));
     logoutButton->setMinimumSize(250, 80);
 
@@ -37,7 +37,7 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     logout->addStretch();
 
     // Font Size
-    QPushButton *fontSizeToggle = new QPushButton();
+    fontSizeToggle = new QPushButton();
     fontSizeToggle->setText(tr("Toggle Font Size"));
     fontSizeToggle->setMinimumSize(250, 80);
 
@@ -46,7 +46,7 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     font->addWidget(fontSizeToggle);
     font->addStretch();
 
-    QLabel *languageSelectPrompt = new QLabel(tr("Change Language"));
+    languageSelectPrompt = new QLabel(tr("Change Language"));
     layout->addWidget(languageSelectPrompt);
     QComboBox *languageSelect = new QComboBox();
     languageSelect->addItem("");
@@ -72,4 +72,12 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     connect(menubar->feed, &QPushButton::clicked, this, &SettingsPage::goToFeed);
     connect(menubar->cam, &QPushButton::clicked, this, &SettingsPage::goToCam);
     connect(menubar->personalfeed, &QPushButton::clicked, this, &SettingsPage::goToPersonalFeed);
+}
+
+void SettingsPage::translate()
+{
+    darkModeEnable->setText(tr("Toggle Dark Mode"));
+    logoutButton->setText(tr("Logout"));
+    fontSizeToggle->setText(tr("Toggle Font Size"));
+    languageSelectPrompt->setText(tr("Change Language"));
 }

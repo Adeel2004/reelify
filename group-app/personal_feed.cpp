@@ -23,7 +23,7 @@
 PersonalFeedPage::PersonalFeedPage(QWidget *parent) : QWidget(parent)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
-    TitleBar *titlebar = new TitleBar(this);
+    titlebar = new TitleBar(this);
     MenuBar *menubar = new MenuBar(this);
     titlebar->setTitle(tr("Personal Feed"));
   
@@ -122,4 +122,9 @@ void PersonalFeedPage::pauseVideos()
     for (int i = 0; i < playerCount-1; i++) {
         players[i]->pause();
     }
+}
+
+void PersonalFeedPage::translate()
+{
+    titlebar->setTitle(tr("Personal Feed"));
 }

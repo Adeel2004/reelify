@@ -21,7 +21,7 @@
 HomePage::HomePage(QWidget *parent) : QWidget(parent)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
-    TitleBar *titlebar = new TitleBar();
+    titlebar = new TitleBar();
     MenuBar *menubar = new MenuBar();
 
     // Create a scroll area
@@ -124,4 +124,9 @@ void HomePage::pauseVideos()
     for (int i = 0; i < playerCount-1; i++) {
         players[i]->pause();
     }
+}
+
+void HomePage::translate()
+{
+    titlebar->setTitle(tr("Feed"));
 }

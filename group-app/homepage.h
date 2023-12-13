@@ -6,6 +6,7 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QMediaPlayer>
+#include "titlebar.h"
 
 class HomePage : public QWidget
 {
@@ -15,6 +16,7 @@ public:
     explicit HomePage(QWidget *parent = nullptr);
     void playVideos();
     void pauseVideos();
+    void translate();
 
 signals:
     void goToLoginpage();
@@ -27,6 +29,7 @@ private:
     QPushButton *buttonPage2;
     QMediaPlayer* players[20];
     int playerCount = 0;
+    TitleBar *titlebar;
 };
 
 #endif // HOMEPAGE_H

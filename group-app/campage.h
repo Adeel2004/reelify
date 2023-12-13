@@ -4,6 +4,7 @@
 #include <QAbstractItemModel>
 #include <QWidget>
 #include <QPushButton>
+#include <titlebar.h>
 
 class CamPage : public QWidget
 {
@@ -12,6 +13,7 @@ class CamPage : public QWidget
 public:
     explicit CamPage(QWidget *parent = nullptr);
     void uploadVideo();
+    void translate();
 
 signals:
     void goToLoginpage();
@@ -20,6 +22,8 @@ signals:
     void goToCam();
     void goToPersonalFeed();
 private:
+    QPushButton *uploadBtn;
+    TitleBar *titlebar;
 };
 
 #endif // CAMPAGE_H
