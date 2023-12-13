@@ -6,8 +6,8 @@
 TitleBar::TitleBar(QWidget *parent) : QWidget(parent)
 {
     QVBoxLayout *titlemeta = new QVBoxLayout(this);
-    QHBoxLayout *titlebar = new QHBoxLayout(this);
-    QHBoxLayout *reelifybar = new QHBoxLayout(this);
+    QHBoxLayout *titlebar = new QHBoxLayout();
+    QHBoxLayout *reelifybar = new QHBoxLayout();
 
     title = new QLabel(); // Declare title as a member variable
     reelify = new QLabel(); // Declare title as a member variable
@@ -15,7 +15,7 @@ TitleBar::TitleBar(QWidget *parent) : QWidget(parent)
     title->setText(tr("Title"));
 
     title->setStyleSheet("QLabel { font-size: 28px }");
-    reelify->setStyleSheet("QLabel { font-size: 36px; font-family: La Belle Aurore; }");
+    reelify->setStyleSheet("QLabel { font-size: 40px; font-family: La Belle Aurore }");
 
     titlebar->addStretch();
     titlebar->addWidget(title);

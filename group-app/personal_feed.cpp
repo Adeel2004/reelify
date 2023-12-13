@@ -26,9 +26,9 @@ PersonalFeedPage::PersonalFeedPage(QWidget *parent) : QWidget(parent)
     TitleBar *titlebar = new TitleBar(this);
     MenuBar *menubar = new MenuBar(this);
     titlebar->setTitle(tr("Personal Feed"));
-
+  
     // Create a scroll area
-    QScrollArea *scrollArea = new QScrollArea(this);
+    QScrollArea *scrollArea = new QScrollArea();
     QWidget *scrollWidget = new QWidget(scrollArea);
     QVBoxLayout *scrollLayout = new QVBoxLayout(scrollWidget);
 
@@ -39,11 +39,11 @@ PersonalFeedPage::PersonalFeedPage(QWidget *parent) : QWidget(parent)
     // Add buttons to the scroll layout
     for (int i = 0; i < files.length(); i++)
     {
-        QHBoxLayout *h = new QHBoxLayout(this);
-        QLabel *user = new QLabel(this);
-        QLabel *time = new QLabel(this);
-        QVideoWidget *videoWidget = new QVideoWidget(this);
-        QMediaPlayer *mediaPlayer = new QMediaPlayer(this);
+        QHBoxLayout *h = new QHBoxLayout();
+        QLabel *user = new QLabel();
+        QLabel *time = new QLabel();
+        QVideoWidget *videoWidget = new QVideoWidget();
+        QMediaPlayer *mediaPlayer = new QMediaPlayer();
 
         players[i] = mediaPlayer;
         playerCount++;

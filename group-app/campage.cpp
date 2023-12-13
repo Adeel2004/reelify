@@ -10,15 +10,20 @@
 CamPage::CamPage(QWidget *parent) : QWidget(parent)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
-    TitleBar *titlebar = new TitleBar(this);
-    MenuBar *menubar = new MenuBar(this);
+    QHBoxLayout *uploadlayout = new QHBoxLayout();
+    TitleBar *titlebar = new TitleBar();
+    MenuBar *menubar = new MenuBar();
     layout->addWidget(titlebar);
 
 
     QPushButton *uploadBtn = new QPushButton();
     uploadBtn->setText(tr("Upload Video"));
     connect(uploadBtn, &QPushButton::clicked, this, &CamPage::uploadVideo);
-    layout->addWidget(uploadBtn);
+    uploadBtn->setMinimumSize(250, 80);
+    uploadlayout->addStretch();
+    uploadlayout->addWidget(uploadBtn);
+    uploadlayout->addStretch();
+    layout->addLayout(uploadlayout);
 
     layout->addStretch();
     layout->addWidget(menubar);

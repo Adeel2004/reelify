@@ -1,4 +1,4 @@
-// page2.h
+// homepage.h
 #ifndef HOMEPAGE_H
 #define HOMEPAGE_H
 
