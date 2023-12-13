@@ -1,5 +1,5 @@
 
-QT += core gui widgets multimedia multimediawidgets qml quick
+QT += core gui widgets multimedia multimediawidgets
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 

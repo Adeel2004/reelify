@@ -17,7 +17,6 @@
 LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
 {
     //main_window *mainWindow = qobject_cast<main_window*>(parent);
-    //qDebug() << mainWindow->light_small;
 
     // Create main layout
     QVBoxLayout *layout = new QVBoxLayout(this);
@@ -133,10 +132,6 @@ int registerUser(QString user, QString pass){
     newAccount.insert(QString("user"), QJsonValue(user));
     newAccount.insert(QString("pass"), QJsonValue(pass));
 
-
-    qDebug() << newArr;
-    qDebug() << newAccount;
-
     newArr.push_back(newAccount);
 
     QJsonObject newDoc = QJsonObject({
@@ -150,7 +145,6 @@ int registerUser(QString user, QString pass){
     if (file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)){
         QTextStream str( &file );
         str.setCodec( "utf-8" );
-        qDebug() << bytes;
         str << bytes;
         file.close();
     } else {

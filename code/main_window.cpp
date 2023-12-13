@@ -14,7 +14,6 @@
 #include "personal_feed.h"
 #include <QFont>
 #include <QDebug>
-#include <QQmlEngine>
 
 main_window::main_window(QWidget *parent)
     : QMainWindow(parent),
@@ -195,7 +194,6 @@ main_window::main_window(QWidget *parent)
     });
 
     connect(settingsPage, &SettingsPage::selectLanguage, [=](int index) {
-        qDebug() << index;
         // Nothing
         if(index == 1)
         {

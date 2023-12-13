@@ -48,9 +48,6 @@ void CamPage::uploadVideo()
         QString destinationPath = destinationDirectory.filePath(baseName);
 
         if (QFile::rename(fileName, destinationPath)) {
-            qDebug() << "File moved successfully to:" << destinationPath;
-        } else {
-            qDebug() << "Error moving the file!";
         }
     }
 }

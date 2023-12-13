@@ -6,15 +6,17 @@
 
 FileManager::FileManager()
 {
-    dir = QDir::currentPath();
+    QDir dir = QDir::currentPath();
     vidDir = dir;
     metaDir = dir;
 
     vidDir.cdUp();
-    vidDir.cd("group-app/videos/");
+    vidDir.cd("code/");
+    vidDir.cd("videos/");
 
     metaDir.cdUp();
-    metaDir.cd("group-app/data/");
+    metaDir.cd("code/");
+    metaDir.cd("data/");
 
     QByteArray metadata;
     QFile file;

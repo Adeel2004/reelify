@@ -1,0 +1,12 @@
+{
+    "users": [
+        {
+            "pass": "pass",
+            "user": "user"
+        },
+        {
+            "pass": "jarvis",
+            "user": "olly"
+        }
+    ]
+}
