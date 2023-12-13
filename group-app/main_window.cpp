@@ -14,6 +14,7 @@
 #include "personal_feed.h"
 #include <QFont>
 #include <QDebug>
+#include <QQmlEngine>
 
 main_window::main_window(QWidget *parent)
     : QMainWindow(parent),
@@ -21,8 +22,8 @@ main_window::main_window(QWidget *parent)
 {
     ui->setupUi(this);
 
-    translator.load(":/group-app_de.qm");
-    QCoreApplication::installTranslator(&translator);
+//    translator.load(":/group-app_de.qm");
+//    QCoreApplication::installTranslator(&translator);
 
     // Central Widget for page to use
     QWidget *centralWidget = new QWidget();
@@ -196,15 +197,27 @@ main_window::main_window(QWidget *parent)
     connect(settingsPage, &SettingsPage::selectLanguage, [=](int index) {
         qDebug() << index;
         // Nothing
-        if(index == 0)
+        if(index == 1)
         {
-            QCoreApplication::removeTranslator(translator);
+            QCoreApplication::removeTranslator(&translator);
         }
-        else if(index == 1)
+        else if(index == 2)
         {
-
+            translator.load(":/group-app_fr.qm");
+            QCoreApplication::installTranslator(&translator);
         }
+        else if(index == 3)
+        {
+            translator.load(":/group-app_de.qm");
+            QCoreApplication::installTranslator(&translator);
+        }
+        settingsPage->translate();
+        loginPage->translate();
+        homePage->translate();
+        camPage->translate();
+        personalFeedPage->translate();
     });
+
 
     // Layout for central widget
     QVBoxLayout *mainLayout = new QVBoxLayout(centralWidget);

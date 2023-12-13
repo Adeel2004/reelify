@@ -27,10 +27,9 @@ LoginPage::LoginPage(QWidget *parent) : QWidget(parent)
     QHBoxLayout *buttonlayout = new QHBoxLayout();
     QHBoxLayout *errorlayout = new QHBoxLayout();
 
-    TitleBar *titlebar = new TitleBar();
+    titlebar = new TitleBar();
 
-    QString loginString = tr("Log in or Sign up!");
-    titlebar->setTitle(loginString);
+    titlebar->setTitle(tr("Log in or Sign up!"));
 
     titlelayout->addStretch();
     titlelayout->addWidget(titlebar);
@@ -239,4 +238,14 @@ void LoginPage::handleRegisterButtonClicked()
     //       goToPage2();
     //    }
     //}
+}
+
+void LoginPage::translate()
+{
+    titlebar->setTitle(tr("Log in or Sign up!"));
+    loginuser->setPlaceholderText(tr("Username"));
+    loginpassword->setPlaceholderText(tr("Password"));
+
+    loginbtn->setText(tr("Login"));
+    registerbtn->setText(tr("Register"));
 }

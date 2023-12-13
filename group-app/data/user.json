@@ -7,6 +7,10 @@
         {
             "pass": "pass",
             "user": "ozzy"
+        },
+        {
+            "pass": "pass",
+            "user": "user"
         }
     ]
 }

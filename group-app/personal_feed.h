@@ -4,6 +4,7 @@
 #include <QAbstractItemModel>
 #include <QWidget>
 #include <QMediaPlayer>
+#include <titlebar.h>
 
 class PersonalFeedPage : public QWidget
 {
@@ -13,6 +14,7 @@ public:
     explicit PersonalFeedPage(QWidget *parent = nullptr);
     void playVideos();
     void pauseVideos();
+    void translate();
 
 signals:
     void goToLoginpage();
@@ -23,6 +25,7 @@ signals:
 private:
     QMediaPlayer* players[20];
     int playerCount = 0;
+    TitleBar *titlebar;
 };
 
 #endif // PERSONAL_FEED_H

@@ -4,6 +4,7 @@
 #include <QAbstractItemModel>
 #include <QWidget>
 #include <QPushButton>
+#include <QLabel>
 
 class SettingsPage : public QWidget
 {
@@ -11,6 +12,8 @@ class SettingsPage : public QWidget
 
 public:
     explicit SettingsPage(QWidget *parent = nullptr);
+    void translate();
+
 signals:
     void goToLoginpage();
     void goToSettings();
@@ -25,6 +28,10 @@ signals:
     void selectLanguage(int index);
 
 private:
+    QPushButton *darkModeEnable;
+    QPushButton *logoutButton;
+    QPushButton *fontSizeToggle;
+    QLabel *languageSelectPrompt;
 };
 
 #endif // SETTINGSPAGE_H

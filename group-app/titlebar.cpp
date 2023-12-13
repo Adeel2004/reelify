@@ -33,3 +33,4 @@ void TitleBar::setTitle(const QString &newTitle) // Correct the function signatu
 {
     title->setText(newTitle);
 }
+

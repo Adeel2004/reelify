@@ -9,6 +9,7 @@
 #include <QString>
 #include <QJsonValue>
 #include <QLabel>
+#include "titlebar.h"
 
 class LoginPage : public QWidget
 {
@@ -16,6 +17,8 @@ class LoginPage : public QWidget
 
 public:
     explicit LoginPage(QWidget *parent = nullptr);
+    void translate();
+
 
 signals:
     void goToHomepage();
@@ -28,6 +31,8 @@ private:
     QLabel *errormsg;
     void handleLoginButtonClicked();
     void handleRegisterButtonClicked();
+
+    TitleBar *titlebar;
 };
 
 #endif // LOGIN_H

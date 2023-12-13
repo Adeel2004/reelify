@@ -13,6 +13,7 @@ class TitleBar : public QWidget
 public:
     explicit TitleBar(QWidget *parent = nullptr);
     void setTitle(const QString &newTitle);
+    void translate();
 
 private:
     QLabel *title; //
