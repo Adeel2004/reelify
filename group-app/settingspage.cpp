@@ -13,7 +13,7 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     QHBoxLayout *logout = new QHBoxLayout();
     QHBoxLayout *font = new QHBoxLayout();
     QHBoxLayout *lang = new QHBoxLayout();
-    TitleBar *titlebar = new TitleBar();
+    titlebar = new TitleBar();
     MenuBar *menubar = new MenuBar();
 
     titlebar->setTitle(tr("Settings"));
@@ -84,4 +84,5 @@ void SettingsPage::translate()
     darkModeEnable->setText(tr("Toggle Dark Mode"));
     logoutButton->setText(tr("Logout"));
     fontSizeToggle->setText(tr("Toggle Font Size"));
+    titlebar->setTitle(tr("Settings"));
 }

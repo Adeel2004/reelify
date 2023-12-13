@@ -5,6 +5,7 @@
 #include <QWidget>
 #include <QPushButton>
 #include <QLabel>
+#include <titlebar.h>
 
 class SettingsPage : public QWidget
 {
@@ -32,6 +33,7 @@ private:
     QPushButton *logoutButton;
     QPushButton *fontSizeToggle;
     QLabel *languageSelectPrompt;
+    TitleBar *titlebar;
 };
 
 #endif // SETTINGSPAGE_H
