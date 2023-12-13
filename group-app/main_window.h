@@ -20,21 +20,28 @@ public:
 
     QTranslator translator;
     QString dark_small = "QWidget { background: #272B37 }"
-                   "QPushButton { background: #4B7D4B; color: #FFFFFF; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold}"
-                   "QLineEdit { background: #333333; color: #98FB98; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold }"
-                   "QLabel { color: #98FB98; font-family: inter; font-size: 18px }";
+                         "QPushButton { background: #4B7D4B; color: #FFFFFF; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold}"
+                         "QLineEdit { background: #333333; color: #98FB98; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold }"
+                         "QLabel { color: #98FB98; font-family: inter; font-size: 18px }"
+                         "QComboBox { background: #4B7D4B; color: #FFFFFF; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold }";
+
     QString light_small = "QWidget { background: #E0E0E0 }"
-                    "QPushButton { background: #792063; color: #FFFFFF; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold }"
-                    "QLineEdit { background: #CCCCCC; color: #792063; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold }"
-                    "QLabel { color: #792063; font-family: inter; font-size: 18px }";
+                          "QPushButton { background: #792063; color: #FFFFFF; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold }"
+                          "QLineEdit { background: #CCCCCC; color: #792063; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold }"
+                          "QLabel { color: #792063; font-family: inter; font-size: 18px }"
+                          "QComboBox { background: #792063; color: #FFFFFF; font-family: inter; font-size: 22px; border-radius: 10px; font-weight: bold }";
+
     QString dark_large = "QWidget { background: #272B37 }"
                          "QPushButton { background: #4B7D4B; color: #FFFFFF; font-family: inter; font-size: 28px; border-radius: 10px; font-weight: bold }"
                          "QLineEdit { background: #333333; color: #98FB98; font-family: inter; font-size: 28px; border-radius: 10px; font-weight: bold }"
-                         "QLabel { color: #98FB98; font-family: inter; font-size: 24px }";
+                         "QLabel { color: #98FB98; font-family: inter; font-size: 24px }"
+                         "QComboBox { background: #4B7D4B; color: #FFFFFF; font-family: inter; font-size: 28px; border-radius: 10px; font-weight: bold }";
+
     QString light_large = "QWidget { background: #E0E0E0 }"
                           "QPushButton { background: #792063; color: #FFFFFF; font-family: inter; font-size: 28px; border-radius: 10px; font-weight: bold }"
                           "QLineEdit { background: #CCCCCC; color: #792063; font-family: inter; font-size: 28px; border-radius: 10px; font-weight: bold }"
-                          "QLabel { color: #792063; font-family: inter; font-size: 24px }";
+                          "QLabel { color: #792063; font-family: inter; font-size: 24px }"
+                          "QComboBox { background: #792063; color: #FFFFFF; font-family: inter; font-size: 28px; border-radius: 10px; font-weight: bold }";
 
 
 private:
