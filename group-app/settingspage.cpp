@@ -12,14 +12,17 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     QHBoxLayout *dark = new QHBoxLayout();
     QHBoxLayout *logout = new QHBoxLayout();
     QHBoxLayout *font = new QHBoxLayout();
+    QHBoxLayout *lang = new QHBoxLayout();
     TitleBar *titlebar = new TitleBar();
     MenuBar *menubar = new MenuBar();
 
     titlebar->setTitle(tr("Settings"));
+    layout->addWidget(titlebar);
 
     // Dark mode toggle
     darkModeEnable = new QPushButton();
     darkModeEnable->setText(tr("Toggle Dark Mode"));
+    darkModeEnable->setMinimumSize(250, 80);
 
     connect(darkModeEnable, &QPushButton::clicked, this, &SettingsPage::toggleDarkMode);
     dark->addStretch();
@@ -46,18 +49,20 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
     font->addWidget(fontSizeToggle);
     font->addStretch();
 
-    languageSelectPrompt = new QLabel(tr("Change Language"));
-    layout->addWidget(languageSelectPrompt);
     QComboBox *languageSelect = new QComboBox();
-    languageSelect->addItem("");
+    languageSelect->addItem("Change Language");
     languageSelect->addItem("English");
     languageSelect->addItem("French");
     languageSelect->addItem("German");
+    languageSelect->setMinimumSize(250, 50);
 
     connect(languageSelect, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &SettingsPage::selectLanguage);
+    lang->addStretch();
+    lang->addWidget(languageSelect);
+    lang->addStretch();
 
-    layout->addWidget(languageSelect);
-
+    settings->addSpacing(15);
+    settings->addLayout(lang);
     settings->addSpacing(15);
     settings->addLayout(dark);
     settings->addSpacing(15);
@@ -79,5 +84,4 @@ void SettingsPage::translate()
     darkModeEnable->setText(tr("Toggle Dark Mode"));
     logoutButton->setText(tr("Logout"));
     fontSizeToggle->setText(tr("Toggle Font Size"));
-    languageSelectPrompt->setText(tr("Change Language"));
 }
